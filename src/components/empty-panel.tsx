@@ -1,0 +1,13 @@
+import { SectionHeading } from "@/components/section-heading"
+import { Empty, EmptyDescription } from "@/components/ui/empty"
+
+export function EmptyPanel({ title, text }: { title: string; text: string }) {
+  return (
+    <section className="hidden gap-3 min-[860px]:grid">
+      <SectionHeading title={title} />
+      <Empty className="h-56 border">
+        <EmptyDescription>{text}</EmptyDescription>
+      </Empty>
+    </section>
+  )
+}

@@ -1,0 +1,51 @@
+import { Eye, EyeOff } from "lucide-react"
+import { useId, useState, type ReactNode } from "react"
+import { CopyButton } from "@/components/copy-button"
+import { Field, FieldLabel } from "@/components/ui/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
+import { cn } from "@/lib/utils"
+
+type Props = { value: string; onChange?: (value: string) => void; actions?: ReactNode }
+
+export function PlaintextField({ value, onChange, actions }: Props) {
+  const [visible, setVisible] = useState(false)
+  const id = useId()
+  return (
+    <Field>
+      <div className="flex h-8 items-center">
+        <FieldLabel htmlFor={id}>Plaintext</FieldLabel>
+      </div>
+      <InputGroup>
+        <InputGroupTextarea
+          id={id}
+          className={cn("min-h-28 font-mono break-all", !visible && "[-webkit-text-security:disc]")}
+          value={value}
+          readOnly={!onChange}
+          autoComplete="off"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
+          onChange={(event) => onChange?.(event.target.value)}
+        />
+        <InputGroupAddon align="block-end">
+          {actions}
+          <div className="ml-auto flex">
+            <InputGroupButton
+              size="icon-sm"
+              aria-label={visible ? "Hide plaintext" : "Show plaintext"}
+              onClick={() => setVisible(!visible)}
+            >
+              {visible ? <EyeOff /> : <Eye />}
+            </InputGroupButton>
+            <CopyButton value={value} label="plaintext" />
+          </div>
+        </InputGroupAddon>
+      </InputGroup>
+    </Field>
+  )
+}
