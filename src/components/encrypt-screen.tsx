@@ -26,7 +26,7 @@ export function EncryptScreen() {
 
   const requestEncrypt = () =>
     confirmIf(hasResult, {
-      title: "Make a new cipher and key?",
+      title: "Make a new Cipher and Key?",
       description:
         "The new ones won't work with the current ones. If you saved either one, save both again.",
       action: "Replace",
@@ -35,7 +35,7 @@ export function EncryptScreen() {
 
   const requestGenerate = () =>
     confirmIf(hasResult, {
-      title: "Replace the plaintext?",
+      title: "Replace the Plaintext?",
       description: "Your Plaintext, Cipher and Key will be removed.",
       action: "Replace",
       onConfirm: generator.generate,
@@ -64,6 +64,7 @@ export function EncryptScreen() {
               <InputGroupButton
                 variant="secondary"
                 size="sm"
+                className="border-border bg-background dark:border-transparent dark:bg-secondary"
                 disabled={!!generator.error}
                 onClick={requestGenerate}
               >
@@ -92,7 +93,7 @@ export function EncryptScreen() {
           <ResultCard title="Key" digits={result.key} />
         </section>
       ) : (
-        <EmptyPanel title="Results" text="Your cipher and key will appear here." />
+        <EmptyPanel title="Results" text="Your Cipher and Key will appear here." />
       )}
       <ConfirmDialog confirmation={confirmation} open={open} onOpenChange={setOpen} />
     </div>

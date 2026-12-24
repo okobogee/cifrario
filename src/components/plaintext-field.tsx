@@ -37,12 +37,12 @@ export function PlaintextField({ value, onChange, actions }: Props) {
           <div className="ml-auto flex">
             <InputGroupButton
               size="icon-sm"
-              aria-label={visible ? "Hide plaintext" : "Show plaintext"}
+              aria-label={visible ? "Hide Plaintext" : "Show Plaintext"}
               onClick={() => setVisible(!visible)}
             >
               {visible ? <EyeOff /> : <Eye />}
             </InputGroupButton>
-            <CopyButton value={value} label="plaintext" />
+            <CopyButton value={value} label="Plaintext" />
           </div>
         </InputGroupAddon>
       </InputGroup>

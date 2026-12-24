@@ -28,7 +28,7 @@ export function DecryptScreen() {
   return (
     <div className="grid items-start gap-8 min-[860px]:grid-cols-[minmax(0,512fr)_minmax(0,400fr)] min-[860px]:gap-12">
       <FieldGroup className="gap-3">
-        <SectionHeading title="Cipher and key">
+        <SectionHeading title="Cipher and Key">
           <InfoButton label="decrypting" text={decryptingHelp} />
           <FieldDescription id="checksumNote" className="ml-auto self-end text-xs">
             Checksums are optional
@@ -65,7 +65,7 @@ export function DecryptScreen() {
           <PlaintextField value={password} />
         </div>
       ) : (
-        <EmptyPanel title="Plaintext" text="Your plaintext will appear here." />
+        <EmptyPanel title="Plaintext" text="Your Plaintext will appear here." />
       )}
     </div>
   )

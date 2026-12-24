@@ -1,6 +1,6 @@
 import { SlidersHorizontal } from "lucide-react"
-import { SettingField } from "@/components/setting-field"
-import { Stepper } from "@/components/stepper"
+import { useState } from "react"
+import { GeneratorFields, type GeneratorFieldsProps } from "@/components/generator-fields"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -11,95 +11,60 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Field, FieldError, FieldGroup, FieldTitle } from "@/components/ui/field"
-import { InputGroupButton } from "@/components/ui/input-group"
-import { Slider } from "@/components/ui/slider"
-import { Switch } from "@/components/ui/switch"
 import {
-  characterTypes,
-  validateGeneratorOptions,
-  type GeneratorOptions,
-} from "@/lib/generator/generator-options"
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
+import { InputGroupButton } from "@/components/ui/input-group"
+import { useMediaQuery } from "@/hooks/use-media-query"
 
-type Props = { options: GeneratorOptions; onChange: (options: GeneratorOptions) => void }
+const title = "Generator Settings"
+const trigger = <InputGroupButton size="icon-sm" aria-label={title} />
 
-const switches = [
-  ...characterTypes,
-  {
-    option: "avoidAmbiguous",
-    label: "Avoid ambiguous characters",
-    help: "Leaves out look-alike characters: I, O, l, 0 and 1.",
-  },
-] as const
+export function GeneratorSettings(props: GeneratorFieldsProps) {
+  const [open, setOpen] = useState(false)
+  const isDesktop = useMediaQuery("(min-width: 860px)")
 
-const minimums = [
-  { option: "minimumNumbers", type: "includeNumbers", label: "Minimum numbers" },
-  { option: "minimumSpecial", type: "includeSpecial", label: "Minimum special characters" },
-] as const
+  if (isDesktop) {
+    return (
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger render={trigger}>
+          <SlidersHorizontal />
+        </DialogTrigger>
+        <DialogContent className="max-h-[90dvh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{title}</DialogTitle>
+          </DialogHeader>
+          <GeneratorFields {...props} />
+          <DialogFooter>
+            <DialogClose render={<Button className="w-full" />}>Done</DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    )
+  }
 
-export function GeneratorSettings({ options, onChange }: Props) {
-  const update = (changes: Partial<GeneratorOptions>) => onChange({ ...options, ...changes })
   return (
-    <Dialog>
-      <DialogTrigger render={<InputGroupButton size="icon-sm" aria-label="Generator settings" />}>
+    <Drawer open={open} onOpenChange={setOpen} showSwipeHandle>
+      <DrawerTrigger render={trigger}>
         <SlidersHorizontal />
-      </DialogTrigger>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>Generator settings</DialogTitle>
-        </DialogHeader>
-        <FieldGroup className="gap-4">
-          <Field>
-            <div className="flex justify-between">
-              <FieldTitle id="lengthLabel">Length</FieldTitle>
-              <span className="font-mono">{options.length}</span>
-            </div>
-            <Slider
-              aria-labelledby="lengthLabel"
-              min={5}
-              max={128}
-              value={[options.length]}
-              onValueChange={(value) => update({ length: [value].flat()[0] })}
-            />
-          </Field>
-          {switches.map((setting) => (
-            <SettingField
-              key={setting.option}
-              id={setting.option}
-              label={setting.label}
-              help={"help" in setting ? setting.help : undefined}
-            >
-              <Switch
-                id={setting.option}
-                checked={options[setting.option]}
-                onCheckedChange={(checked) => update({ [setting.option]: checked })}
-              />
-            </SettingField>
-          ))}
-          {minimums.map(({ option, type, label }) => (
-            <SettingField
-              key={option}
-              id={option}
-              label={label}
-              help="Guarantees at least this many, for sites that require them."
-            >
-              <Stepper
-                id={option}
-                label={label}
-                min={1}
-                max={9}
-                disabled={!options[type]}
-                value={options[option]}
-                onChange={(value) => update({ [option]: value })}
-              />
-            </SettingField>
-          ))}
-          <FieldError>{validateGeneratorOptions(options)}</FieldError>
-        </FieldGroup>
-        <DialogFooter>
-          <DialogClose render={<Button />}>Done</DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>{title}</DrawerTitle>
+        </DrawerHeader>
+        <div className="min-h-0 overflow-y-auto p-4">
+          <GeneratorFields {...props} />
+        </div>
+        <DrawerFooter className="pt-4">
+          <DrawerClose render={<Button size="lg" />}>Done</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   )
 }

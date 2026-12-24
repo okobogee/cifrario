@@ -1,34 +1,31 @@
-import { FileText } from "lucide-react"
-import { useRef } from "react"
+import { useRef, type RefObject } from "react"
 import { GuideContent } from "@/components/guide/guide-content"
-import { Button } from "@/components/ui/button"
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from "@/components/ui/sheet"
 
 const columnClass = "mx-auto w-full max-w-[440px] min-[860px]:max-w-[1024px] print:max-w-none"
 const gutterClass = "[scrollbar-gutter:stable_both-edges] print:overflow-visible print:[scrollbar-gutter:auto]"
 
-export function GuideSheet() {
+type Props = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  finalFocus: RefObject<HTMLButtonElement | null>
+}
+
+export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null)
   return (
-    <Sheet>
-      <SheetTrigger
-        render={
-          <Button variant="ghost" size="icon" aria-label="How it works" title="How it works" />
-        }
-      >
-        <FileText />
-      </SheetTrigger>
+    <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="bottom"
         className="gap-0 [&>button]:right-3 data-[side=bottom]:h-dvh data-[side=bottom]:border-0 print:static print:h-auto print:shadow-none"
         initialFocus={scrollRef}
+        finalFocus={finalFocus}
       >
         <div className="shrink-0 border-b print:border-b-0">
           <SheetHeader className={`${columnClass} px-5 py-4.5 min-[860px]:px-8 print:px-0`}>
@@ -44,7 +41,7 @@ export function GuideSheet() {
         >
           <div className={`${columnClass} flex flex-col gap-6 px-5 py-6 min-[860px]:px-8 print:px-0`}>
             <SheetDescription>
-              You need both the cipher and the key to get your text back. Pen and paper is enough.
+              You need both the Cipher and the Key to get your text back. Pen and paper is enough.
             </SheetDescription>
             <GuideContent />
           </div>

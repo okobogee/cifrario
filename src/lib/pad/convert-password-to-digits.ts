@@ -1,7 +1,7 @@
 import { isSupportedCode } from "./is-supported-code"
 
 export function convertPasswordToDigits(password: string) {
-  if (!password) throw new Error("Enter some plaintext.")
+  if (!password) throw new Error("Enter some Plaintext.")
   const codes = [...password].map((character, index) => {
     const code = character.charCodeAt(0)
     if (!isSupportedCode(code))

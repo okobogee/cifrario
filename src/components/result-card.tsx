@@ -18,7 +18,7 @@ export function ResultCard({ title, digits }: { title: string; digits: string })
       <CardHeader>
         <CardTitle className="text-sm">{title}</CardTitle>
         <CardAction>
-          <CopyButton value={groups.join(" ")} label={title.toLowerCase()} />
+          <CopyButton value={groups.join(" ")} label={title} />
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-base md:text-sm">
@@ -30,7 +30,7 @@ export function ResultCard({ title, digits }: { title: string; digits: string })
         <p className="font-medium text-muted-foreground">
           Checksum <span className="ml-2 font-mono text-base font-normal text-foreground md:text-sm">{checksum}</span>
         </p>
-        <CopyButton value={checksum} label={`${title.toLowerCase()} checksum`} />
+        <CopyButton value={checksum} label={`${title} checksum`} />
       </CardFooter>
     </Card>
   )

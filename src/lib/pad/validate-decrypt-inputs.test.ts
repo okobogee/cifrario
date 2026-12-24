@@ -14,8 +14,8 @@ describe("validateDecryptInputs", () => {
     [{ cipher: "97727a" }, "digits only"],
     [{ cipher: "977" }, "same length"],
     [{ cipher: "9772", key: "1059" }, "multiple of 3"],
-    [{ cipherChecksum: "000" }, "cipher doesn't match"],
-    [{ keyChecksum: "000" }, "key doesn't match"],
+    [{ cipherChecksum: "000" }, "Cipher doesn't match"],
+    [{ keyChecksum: "000" }, "Key doesn't match"],
   ])("rejects %o", (change, message) => {
     expect(validateDecryptInputs({ ...valid, ...change })).toMatch(message)
   })
