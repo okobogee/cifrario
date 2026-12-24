@@ -1,3 +1,5 @@
+import { Trash2 } from "lucide-react"
+import { useEffect, useRef } from "react"
 import { DigitField } from "@/components/digit-field"
 import { EmptyPanel } from "@/components/empty-panel"
 import { InfoButton } from "@/components/info-button"
@@ -13,16 +15,22 @@ const fields = [
 ] as const
 
 const decryptingHelp =
-  "Paste the cipher and the key exactly as you saved them. Spaces and dashes are ignored. Both must have the same length. Checksums are optional, but they help catch typos."
+  "Enter the Cipher and the Key exactly as you saved them. Spaces and dashes between digits are ignored. Both must have the same length. Checksums are optional, but they help catch typos."
 
 export function DecryptScreen() {
-  const { inputs, changeInput, password, error, decrypt } = useDecryption()
+  const { inputs, changeInput, password, error, decrypt, clear } = useDecryption()
+  const resultRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (password) resultRef.current?.scrollIntoView({ block: "nearest" })
+  }, [password])
+
   return (
-    <div className="grid items-start gap-8 min-[860px]:grid-cols-[400px_1fr] min-[860px]:gap-12">
+    <div className="grid items-start gap-8 min-[860px]:grid-cols-[minmax(0,512fr)_minmax(0,400fr)] min-[860px]:gap-12">
       <FieldGroup className="gap-3">
         <SectionHeading title="Cipher and key">
           <InfoButton label="decrypting" text={decryptingHelp} />
-          <FieldDescription id="checksumNote" className="ml-auto">
+          <FieldDescription id="checksumNote" className="ml-auto self-end text-xs">
             Checksums are optional
           </FieldDescription>
         </SectionHeading>
@@ -37,13 +45,25 @@ export function DecryptScreen() {
             onChecksumChange={(value) => changeInput(`${name}Checksum`, value)}
           />
         ))}
-        <Button size="lg" onClick={decrypt}>
-          Decrypt
-        </Button>
+        <div className="flex gap-2">
+          <Button size="lg" className="flex-1" onClick={decrypt}>
+            Decrypt
+          </Button>
+          <Button
+            size="icon-lg"
+            variant="outline"
+            aria-label="Clear"
+            onClick={clear}
+          >
+            <Trash2 />
+          </Button>
+        </div>
         <FieldError>{error}</FieldError>
       </FieldGroup>
       {password ? (
-        <PlaintextField value={password} />
+        <div ref={resultRef}>
+          <PlaintextField value={password} />
+        </div>
       ) : (
         <EmptyPanel title="Plaintext" text="Your plaintext will appear here." />
       )}

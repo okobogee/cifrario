@@ -2,12 +2,20 @@ import { useState } from "react"
 
 export function useCopyFeedback() {
   const [copied, setCopied] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   async function copy(value: string) {
-    await navigator.clipboard.writeText(value)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    setFailed(false)
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setFailed(true)
+    }
   }
 
-  return { copied, copy }
+  const dismiss = () => setFailed(false)
+
+  return { copied, failed, copy, dismiss }
 }

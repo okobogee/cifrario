@@ -25,5 +25,7 @@ export function useEncryption() {
     }
   }
 
-  return { password, changePassword, result, error, encrypt }
+  const clear = () => changePassword("")
+
+  return { password, changePassword, result, error, encrypt, clear }
 }

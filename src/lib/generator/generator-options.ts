@@ -18,11 +18,22 @@ export const defaultGeneratorOptions = {
 
 export type GeneratorOptions = typeof defaultGeneratorOptions
 
+export function requiredCount(
+  options: GeneratorOptions,
+  type: (typeof characterTypes)[number]["option"],
+) {
+  if (!options[type]) return 0
+  if (type === "includeNumbers") return options.minimumNumbers
+  if (type === "includeSpecial") return options.minimumSpecial
+  return 1
+}
+
 export function validateGeneratorOptions(options: GeneratorOptions) {
   if (!characterTypes.some(({ option }) => options[option]))
     return "Turn on at least one character type."
-  const minimumTotal =
-    (options.includeNumbers ? options.minimumNumbers : 0) +
-    (options.includeSpecial ? options.minimumSpecial : 0)
-  return minimumTotal > options.length ? "The minimums add up to more than the length." : ""
+  const requiredTotal = characterTypes.reduce(
+    (total, { option }) => total + requiredCount(options, option),
+    0,
+  )
+  return requiredTotal > options.length ? "The minimums add up to more than the length." : ""
 }

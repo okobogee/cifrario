@@ -1,21 +1,19 @@
-import { useEffect, useLayoutEffect, useState, type ReactNode } from "react"
-import { readStoredTheme, storeTheme, ThemeContext } from "@/lib/theme"
+import { useLayoutEffect, useState, type ReactNode } from "react"
+import { useSystemTheme } from "@/hooks/use-system-theme"
+import { ThemeContext, type Theme } from "@/lib/theme"
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState(readStoredTheme)
+  const systemTheme = useSystemTheme()
+  const [chosenTheme, setChosenTheme] = useState<Theme>()
+  const theme = chosenTheme ?? systemTheme
 
   useLayoutEffect(() => {
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)")
-    const apply = () => {
-      const dark = theme === "dark" || (theme === "system" && systemDark.matches)
-      document.documentElement.classList.toggle("dark", dark)
-    }
-    apply()
-    systemDark.addEventListener("change", apply)
-    return () => systemDark.removeEventListener("change", apply)
+    document.documentElement.classList.toggle("dark", theme === "dark")
   }, [theme])
 
-  useEffect(() => storeTheme(theme), [theme])
+  function toggleTheme() {
+    setChosenTheme(theme === "dark" ? "light" : "dark")
+  }
 
-  return <ThemeContext value={{ theme, setTheme }}>{children}</ThemeContext>
+  return <ThemeContext value={{ theme, toggleTheme }}>{children}</ThemeContext>
 }

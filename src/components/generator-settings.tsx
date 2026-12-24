@@ -1,5 +1,6 @@
 import { SlidersHorizontal } from "lucide-react"
 import { SettingField } from "@/components/setting-field"
+import { Stepper } from "@/components/stepper"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -11,7 +12,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Field, FieldError, FieldGroup, FieldTitle } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
 import { InputGroupButton } from "@/components/ui/input-group"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
@@ -83,19 +83,14 @@ export function GeneratorSettings({ options, onChange }: Props) {
               label={label}
               help="Guarantees at least this many, for sites that require them."
             >
-              <Input
+              <Stepper
                 id={option}
-                className="w-20"
-                type="number"
-                min={0}
+                label={label}
+                min={1}
                 max={9}
                 disabled={!options[type]}
                 value={options[option]}
-                onChange={(event) =>
-                  update({
-                    [option]: Math.min(9, Math.max(0, Math.trunc(Number(event.target.value)))),
-                  })
-                }
+                onChange={(value) => update({ [option]: value })}
               />
             </SettingField>
           ))}

@@ -16,19 +16,19 @@ export function ResultCard({ title, digits }: { title: string; digits: string })
   return (
     <Card size="sm">
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
+        <CardTitle className="text-sm">{title}</CardTitle>
         <CardAction>
           <CopyButton value={groups.join(" ")} label={title.toLowerCase()} />
         </CardAction>
       </CardHeader>
-      <CardContent className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-base">
+      <CardContent className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-base md:text-sm">
         {groups.map((group, index) => (
           <span key={index}>{group}</span>
         ))}
       </CardContent>
       <CardFooter className="justify-between border-t">
-        <p className="text-muted-foreground">
-          Checksum <span className="ml-2 font-mono text-base text-foreground">{checksum}</span>
+        <p className="font-medium text-muted-foreground">
+          Checksum <span className="ml-2 font-mono text-base font-normal text-foreground md:text-sm">{checksum}</span>
         </p>
         <CopyButton value={checksum} label={`${title.toLowerCase()} checksum`} />
       </CardFooter>

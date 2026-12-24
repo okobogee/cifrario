@@ -1,31 +1,12 @@
 import { useState } from "react"
-import { calculateChecksum } from "@/lib/pad/calculate-checksum"
 import { decryptDigits } from "@/lib/pad/combine-digits"
 import { convertDigitsToPassword } from "@/lib/pad/convert-digits-to-password"
+import { validateDecryptInputs, type Inputs } from "@/lib/pad/validate-decrypt-inputs"
 
-type Inputs = { cipher: string; key: string; cipherChecksum: string; keyChecksum: string }
-
-function validate({ cipher, key, cipherChecksum, keyChecksum }: Inputs) {
-  if (!cipher || !key) return "Fill in the cipher and the key."
-  if (/\D/.test(cipher + key + cipherChecksum + keyChecksum))
-    return "Use digits only. Spaces and dashes are fine."
-  if (cipher.length !== key.length)
-    return `Cipher and key must be the same length (${cipher.length} and ${key.length}).`
-  if (cipher.length % 3) return "The length must be a multiple of 3."
-  if (cipherChecksum && calculateChecksum(cipher) !== cipherChecksum)
-    return "The cipher doesn't match its checksum. Check both for typos."
-  return keyChecksum && calculateChecksum(key) !== keyChecksum
-    ? "The key doesn't match its checksum. Check both for typos."
-    : ""
-}
+const emptyInputs: Inputs = { cipher: "", key: "", cipherChecksum: "", keyChecksum: "" }
 
 export function useDecryption() {
-  const [inputs, setInputs] = useState<Inputs>({
-    cipher: "",
-    key: "",
-    cipherChecksum: "",
-    keyChecksum: "",
-  })
+  const [inputs, setInputs] = useState(emptyInputs)
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
 
@@ -44,7 +25,7 @@ export function useDecryption() {
       keyChecksum: clean(inputs.keyChecksum),
     }
     try {
-      const message = validate(values)
+      const message = validateDecryptInputs(values)
       if (message) throw new Error(message)
       setPassword(convertDigitsToPassword(decryptDigits(values.cipher, values.key)))
     } catch (failure) {
@@ -52,5 +33,11 @@ export function useDecryption() {
     }
   }
 
-  return { inputs, changeInput, password, error, decrypt }
+  function clear() {
+    setInputs(emptyInputs)
+    setPassword("")
+    setError("")
+  }
+
+  return { inputs, changeInput, password, error, decrypt, clear }
 }

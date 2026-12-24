@@ -1,6 +1,10 @@
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+import { Field, FieldLabel } from "@/components/ui/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
 
 type Props = {
   name: string
@@ -20,32 +24,39 @@ export function DigitField({
   onChecksumChange,
 }: Props) {
   return (
-    <FieldGroup className="gap-3">
-      <Field>
-        <FieldLabel htmlFor={name}>{title}</FieldLabel>
-        <Textarea
+    <Field>
+      <InputGroup>
+        <InputGroupAddon align="block-start">
+          <FieldLabel htmlFor={name} className="w-full text-foreground">
+            {title}
+          </FieldLabel>
+        </InputGroupAddon>
+        <InputGroupTextarea
           id={name}
-          className="min-h-20 font-mono"
-          placeholder="Paste or type the digits"
+          className="font-mono"
+          placeholder="Enter the digits"
           inputMode="numeric"
           autoComplete="off"
           spellCheck={false}
           value={digits}
           onChange={(event) => onDigitsChange(event.target.value)}
         />
-      </Field>
-      <Field orientation="horizontal">
-        <FieldLabel htmlFor={`${name}Checksum`}>{title} checksum</FieldLabel>
-        <Input
-          id={`${name}Checksum`}
-          aria-describedby="checksumNote"
-          className="w-20 font-mono"
-          inputMode="numeric"
-          autoComplete="off"
-          value={checksum}
-          onChange={(event) => onChecksumChange(event.target.value.replace(/\D/g, "").slice(0, 3))}
-        />
-      </Field>
-    </FieldGroup>
+        <InputGroupAddon align="block-end" className="border-t">
+          <FieldLabel htmlFor={`${name}Checksum`}>Checksum</FieldLabel>
+          <InputGroupInput
+            id={`${name}Checksum`}
+            aria-label={`${title} checksum`}
+            aria-describedby="checksumNote"
+            className="h-6 w-[3ch] flex-none rounded-none border-b border-input px-0 font-mono text-foreground focus-visible:border-ring"
+            inputMode="numeric"
+            autoComplete="off"
+            value={checksum}
+            onChange={(event) =>
+              onChecksumChange(event.target.value.replace(/\D/g, "").slice(0, 3))
+            }
+          />
+        </InputGroupAddon>
+      </InputGroup>
+    </Field>
   )
 }

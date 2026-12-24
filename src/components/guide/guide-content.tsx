@@ -15,15 +15,9 @@ const decryptSteps = [
   "Split into groups of 3 and look up each one.",
 ]
 
-export function GuideScreen() {
+export function GuideContent() {
   return (
-    <div className="grid grid-cols-1 gap-4 text-sm leading-relaxed">
-      <div className="max-w-prose">
-        <h2 className="text-base font-semibold">How it works</h2>
-        <p className="text-muted-foreground">
-          You need both the cipher and the key to get your text back. Pen and paper is enough.
-        </p>
-      </div>
+    <div className="grid grid-cols-1 gap-4 leading-relaxed">
       <div className="grid grid-cols-1 gap-4 min-[860px]:grid-cols-2 print:grid-cols-2">
         <GuideColumn
           title="Encrypt by hand"

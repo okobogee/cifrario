@@ -1,4 +1,6 @@
-import { RefreshCw } from "lucide-react"
+import { RefreshCw, Trash2 } from "lucide-react"
+import { useState } from "react"
+import { ConfirmDialog } from "@/components/confirm-dialog"
 import { EmptyPanel } from "@/components/empty-panel"
 import { GeneratorSettings } from "@/components/generator-settings"
 import { InfoButton } from "@/components/info-button"
@@ -8,19 +10,53 @@ import { SectionHeading } from "@/components/section-heading"
 import { Button } from "@/components/ui/button"
 import { FieldError, FieldGroup } from "@/components/ui/field"
 import { InputGroupButton } from "@/components/ui/input-group"
+import { useConfirmation } from "@/hooks/use-confirmation"
 import { useEncryption } from "@/hooks/use-encryption"
 import { usePasswordGenerator } from "@/hooks/use-password-generator"
 
 const resultsHelp =
-  "Your plaintext (P) is split into a cipher (C) and a key (K). You need both to get P back, so store them in different places. Either one alone reveals only the length of P.\n\nEach checksum is the last three digits of the sum of the 3‑digit groups in C or K. Use it to check that you copied the digits correctly."
+  "Your Plaintext is split into a Cipher and a Key. You need both to get the Plaintext back, so store them in different places. Either one alone reveals only the length of the Plaintext.\n\nEach checksum is the last three digits of the sum of the 3‑digit groups in the Cipher or Key. Use it to check that you copied the digits correctly."
 
 export function EncryptScreen() {
-  const { password, changePassword, result, error, encrypt } = useEncryption()
+  const { password, changePassword, result, error, encrypt, clear } = useEncryption()
   const generator = usePasswordGenerator(changePassword)
+  const { confirmIf, confirmation, open, setOpen } = useConfirmation()
+  const [clearCount, setClearCount] = useState(0)
+  const hasResult = !!result
+
+  const requestEncrypt = () =>
+    confirmIf(hasResult, {
+      title: "Make a new cipher and key?",
+      description:
+        "The new ones won't work with the current ones. If you saved either one, save both again.",
+      action: "Replace",
+      onConfirm: encrypt,
+    })
+
+  const requestGenerate = () =>
+    confirmIf(hasResult, {
+      title: "Replace the plaintext?",
+      description: "Your Plaintext, Cipher and Key will be removed.",
+      action: "Replace",
+      onConfirm: generator.generate,
+    })
+
+  const requestClear = () =>
+    confirmIf(hasResult, {
+      title: "Clear everything?",
+      description: "Your Plaintext, Cipher and Key will be removed.",
+      action: "Clear",
+      onConfirm: () => {
+        clear()
+        setClearCount(clearCount + 1)
+      },
+    })
+
   return (
     <div className="grid items-start gap-8 min-[860px]:grid-cols-[400px_1fr] min-[860px]:gap-12">
       <FieldGroup className="gap-3">
         <PlaintextField
+          key={clearCount}
           value={password}
           onChange={changePassword}
           actions={
@@ -29,7 +65,7 @@ export function EncryptScreen() {
                 variant="secondary"
                 size="sm"
                 disabled={!!generator.error}
-                onClick={generator.generate}
+                onClick={requestGenerate}
               >
                 <RefreshCw /> Generate
               </InputGroupButton>
@@ -37,9 +73,14 @@ export function EncryptScreen() {
             </>
           }
         />
-        <Button size="lg" onClick={encrypt}>
-          Encrypt
-        </Button>
+        <div className="flex gap-2">
+          <Button size="lg" className="flex-1" onClick={requestEncrypt}>
+            Encrypt
+          </Button>
+          <Button size="icon-lg" variant="outline" aria-label="Clear" onClick={requestClear}>
+            <Trash2 />
+          </Button>
+        </div>
         <FieldError>{error || generator.error}</FieldError>
       </FieldGroup>
       {result ? (
@@ -53,6 +94,7 @@ export function EncryptScreen() {
       ) : (
         <EmptyPanel title="Results" text="Your cipher and key will appear here." />
       )}
+      <ConfirmDialog confirmation={confirmation} open={open} onOpenChange={setOpen} />
     </div>
   )
 }

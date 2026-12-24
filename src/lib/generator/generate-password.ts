@@ -1,5 +1,5 @@
 import { pickRandomIndex } from "@/lib/random/pick-random-index"
-import { characterTypes, type GeneratorOptions } from "./generator-options"
+import { characterTypes, requiredCount, type GeneratorOptions } from "./generator-options"
 
 const pickCharacter = (characters: string) => characters[pickRandomIndex(characters.length)]
 
@@ -8,11 +8,9 @@ export function generatePassword(options: GeneratorOptions) {
     if (!options[option]) return ""
     return options.avoidAmbiguous ? characters.replace(/[IOl01]/g, "") : characters
   })
-  const [, , numbers, special] = sets
-  const password = [
-    ...Array.from({ length: numbers ? options.minimumNumbers : 0 }, () => pickCharacter(numbers)),
-    ...Array.from({ length: special ? options.minimumSpecial : 0 }, () => pickCharacter(special)),
-  ]
+  const password = characterTypes.flatMap(({ option }, index) =>
+    Array.from({ length: requiredCount(options, option) }, () => pickCharacter(sets[index])),
+  )
   while (password.length < options.length) password.push(pickCharacter(sets.join("")))
   for (let index = password.length - 1; index > 0; index--) {
     const other = pickRandomIndex(index + 1)

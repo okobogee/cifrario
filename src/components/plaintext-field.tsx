@@ -17,7 +17,7 @@ export function PlaintextField({ value, onChange, actions }: Props) {
   const id = useId()
   return (
     <Field>
-      <div className="flex h-8 items-center">
+      <div className="-mb-1 flex h-6 items-center">
         <FieldLabel htmlFor={id}>Plaintext</FieldLabel>
       </div>
       <InputGroup>
