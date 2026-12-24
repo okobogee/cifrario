@@ -10,13 +10,18 @@ import {
 } from "@/components/ui/input-group"
 import { cn } from "@/lib/utils"
 
-type Props = { value: string; onChange?: (value: string) => void; actions?: ReactNode }
+type Props = {
+  value: string
+  invalid?: boolean
+  onChange?: (value: string) => void
+  actions?: ReactNode
+}
 
-export function PlaintextField({ value, onChange, actions }: Props) {
+export function PlaintextField({ value, invalid, onChange, actions }: Props) {
   const [visible, setVisible] = useState(false)
   const id = useId()
   return (
-    <Field>
+    <Field data-invalid={invalid}>
       <div className="-mb-1 flex h-6 items-center">
         <FieldLabel htmlFor={id}>Plaintext</FieldLabel>
       </div>
@@ -25,6 +30,7 @@ export function PlaintextField({ value, onChange, actions }: Props) {
           id={id}
           className={cn("min-h-28 font-mono break-all", !visible && "[-webkit-text-security:disc]")}
           value={value}
+          aria-invalid={invalid}
           readOnly={!onChange}
           autoComplete="off"
           autoCapitalize="off"

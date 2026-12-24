@@ -5,18 +5,20 @@ const valid = { cipher: "977279", key: "105936", cipherChecksum: "256", keyCheck
 
 describe("validateDecryptInputs", () => {
   it("accepts matching checksums and empty ones", () => {
-    expect(validateDecryptInputs(valid)).toBe("")
-    expect(validateDecryptInputs({ ...valid, cipherChecksum: "", keyChecksum: "" })).toBe("")
+    expect(validateDecryptInputs(valid)).toBeUndefined()
+    expect(validateDecryptInputs({ ...valid, cipherChecksum: "", keyChecksum: "" })).toBeUndefined()
   })
 
   it.each([
-    [{ cipher: "" }, "Fill in"],
-    [{ cipher: "97727a" }, "digits only"],
-    [{ cipher: "977" }, "same length"],
-    [{ cipher: "9772", key: "1059" }, "multiple of 3"],
-    [{ cipherChecksum: "000" }, "Cipher doesn't match"],
-    [{ keyChecksum: "000" }, "Key doesn't match"],
-  ])("rejects %o", (change, message) => {
-    expect(validateDecryptInputs({ ...valid, ...change })).toMatch(message)
+    [{ cipher: "" }, "Fill in", ["cipher"]],
+    [{ cipher: "97727a" }, "digits only", ["cipher"]],
+    [{ cipher: "977" }, "same length", ["cipher", "key"]],
+    [{ cipher: "9772", key: "1059" }, "multiple of 3", ["cipher", "key"]],
+    [{ cipherChecksum: "000" }, "Cipher doesn't match", ["cipher"]],
+    [{ keyChecksum: "000" }, "Key doesn't match", ["key"]],
+  ])("rejects %o", (change, message, fields) => {
+    const error = validateDecryptInputs({ ...valid, ...change })
+    expect(error?.message).toMatch(message)
+    expect(error?.fields).toEqual(fields)
   })
 })

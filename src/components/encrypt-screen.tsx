@@ -13,6 +13,7 @@ import { InputGroupButton } from "@/components/ui/input-group"
 import { useConfirmation } from "@/hooks/use-confirmation"
 import { useEncryption } from "@/hooks/use-encryption"
 import { usePasswordGenerator } from "@/hooks/use-password-generator"
+import { useScrollIntoView } from "@/hooks/use-scroll-into-view"
 
 const resultsHelp =
   "Your Plaintext is split into a Cipher and a Key. You need both to get the Plaintext back, so store them in different places. Either one alone reveals only the length of the Plaintext.\n\nEach checksum is the last three digits of the sum of the 3‑digit groups in the Cipher or Key. Use it to check that you copied the digits correctly."
@@ -23,6 +24,7 @@ export function EncryptScreen() {
   const { confirmIf, confirmation, open, setOpen } = useConfirmation()
   const [clearCount, setClearCount] = useState(0)
   const hasResult = !!result
+  const resultsRef = useScrollIntoView<HTMLElement>(result)
 
   const requestEncrypt = () =>
     confirmIf(hasResult, {
@@ -58,6 +60,7 @@ export function EncryptScreen() {
         <PlaintextField
           key={clearCount}
           value={password}
+          invalid={!!error}
           onChange={changePassword}
           actions={
             <>
@@ -85,7 +88,7 @@ export function EncryptScreen() {
         <FieldError>{error || generator.error}</FieldError>
       </FieldGroup>
       {result ? (
-        <section className="grid gap-3">
+        <section ref={resultsRef} className="grid gap-3">
           <SectionHeading title="Results">
             <InfoButton label="results" text={resultsHelp} />
           </SectionHeading>

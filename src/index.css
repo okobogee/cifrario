@@ -137,7 +137,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans;
+    @apply overscroll-y-contain font-sans;
   }
   body {
     @apply relative bg-background text-foreground antialiased;

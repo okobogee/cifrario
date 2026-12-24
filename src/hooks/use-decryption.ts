@@ -1,19 +1,26 @@
 import { useState } from "react"
+import { useUnloadWarning } from "@/hooks/use-unload-warning"
 import { decryptDigits } from "@/lib/pad/combine-digits"
 import { convertDigitsToPassword } from "@/lib/pad/convert-digits-to-password"
-import { validateDecryptInputs, type Inputs } from "@/lib/pad/validate-decrypt-inputs"
+import {
+  fieldNames,
+  validateDecryptInputs,
+  type DecryptError,
+  type Inputs,
+} from "@/lib/pad/validate-decrypt-inputs"
 
 const emptyInputs: Inputs = { cipher: "", key: "", cipherChecksum: "", keyChecksum: "" }
 
 export function useDecryption() {
   const [inputs, setInputs] = useState(emptyInputs)
   const [password, setPassword] = useState("")
-  const [error, setError] = useState("")
+  const [error, setError] = useState<DecryptError>()
+  useUnloadWarning(!!password)
 
   function changeInput(name: keyof Inputs, value: string) {
     setInputs({ ...inputs, [name]: value })
     setPassword("")
-    setError("")
+    setError(undefined)
   }
 
   function decrypt() {
@@ -24,19 +31,19 @@ export function useDecryption() {
       cipherChecksum: clean(inputs.cipherChecksum),
       keyChecksum: clean(inputs.keyChecksum),
     }
+    const invalid = validateDecryptInputs(values)
+    if (invalid) return setError(invalid)
     try {
-      const message = validateDecryptInputs(values)
-      if (message) throw new Error(message)
       setPassword(convertDigitsToPassword(decryptDigits(values.cipher, values.key)))
     } catch (failure) {
-      setError((failure as Error).message)
+      setError({ message: (failure as Error).message, fields: fieldNames })
     }
   }
 
   function clear() {
     setInputs(emptyInputs)
     setPassword("")
-    setError("")
+    setError(undefined)
   }
 
   return { inputs, changeInput, password, error, decrypt, clear }

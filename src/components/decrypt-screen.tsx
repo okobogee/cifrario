@@ -1,5 +1,4 @@
 import { Trash2 } from "lucide-react"
-import { useEffect, useRef } from "react"
 import { DigitField } from "@/components/digit-field"
 import { EmptyPanel } from "@/components/empty-panel"
 import { InfoButton } from "@/components/info-button"
@@ -8,6 +7,7 @@ import { SectionHeading } from "@/components/section-heading"
 import { Button } from "@/components/ui/button"
 import { FieldDescription, FieldError, FieldGroup } from "@/components/ui/field"
 import { useDecryption } from "@/hooks/use-decryption"
+import { useScrollIntoView } from "@/hooks/use-scroll-into-view"
 
 const fields = [
   { name: "cipher", label: "Cipher" },
@@ -19,11 +19,8 @@ const decryptingHelp =
 
 export function DecryptScreen() {
   const { inputs, changeInput, password, error, decrypt, clear } = useDecryption()
-  const resultRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (password) resultRef.current?.scrollIntoView({ block: "nearest" })
-  }, [password])
+  const resultRef = useScrollIntoView(password)
+  const errorRef = useScrollIntoView(error)
 
   return (
     <div className="grid items-start gap-8 min-[860px]:grid-cols-[minmax(0,512fr)_minmax(0,400fr)] min-[860px]:gap-12">
@@ -41,6 +38,7 @@ export function DecryptScreen() {
             title={label}
             digits={inputs[name]}
             checksum={inputs[`${name}Checksum`]}
+            invalid={!!error?.fields.includes(name)}
             onDigitsChange={(value) => changeInput(name, value)}
             onChecksumChange={(value) => changeInput(`${name}Checksum`, value)}
           />
@@ -58,7 +56,7 @@ export function DecryptScreen() {
             <Trash2 />
           </Button>
         </div>
-        <FieldError>{error}</FieldError>
+        <FieldError ref={errorRef} className="scroll-mb-6">{error?.message}</FieldError>
       </FieldGroup>
       {password ? (
         <div ref={resultRef}>

@@ -17,7 +17,7 @@ export function ResultCard({ title, digits }: { title: string; digits: string })
     <Card size="sm">
       <CardHeader>
         <CardTitle className="text-sm">{title}</CardTitle>
-        <CardAction>
+        <CardAction className="-translate-y-1.5">
           <CopyButton value={groups.join(" ")} label={title} />
         </CardAction>
       </CardHeader>

@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useUnloadWarning } from "@/hooks/use-unload-warning"
 import { encryptDigits } from "@/lib/pad/combine-digits"
 import { convertPasswordToDigits } from "@/lib/pad/convert-password-to-digits"
 import { generateRandomDigits } from "@/lib/random/generate-random-digits"
@@ -7,6 +8,7 @@ export function useEncryption() {
   const [password, setPassword] = useState("")
   const [result, setResult] = useState<{ cipher: string; key: string }>()
   const [error, setError] = useState("")
+  useUnloadWarning(!!result)
 
   function changePassword(value: string) {
     setPassword(value)
