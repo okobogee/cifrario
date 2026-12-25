@@ -93,9 +93,9 @@ export function EncryptScreen() {
               {outdated ? 'Plaintext changed' : ''}
             </p>
           </SectionHeading>
-          <div className="grid gap-5">
-            <ResultCard title="Cipher" digits={result.cipher} outdated={outdated} />
-            <ResultCard title="Key" digits={result.key} outdated={outdated} />
+          <div className={`zigzag-pair grid gap-5 ${outdated ? 'opacity-50' : ''}`}>
+            <ResultCard className="zigzag-bottom" title="Cipher" digits={result.cipher} outdated={outdated} />
+            <ResultCard className="zigzag-top" title="Key" digits={result.key} outdated={outdated} />
           </div>
         </section>
       ) : (

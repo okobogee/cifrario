@@ -1,14 +1,20 @@
 import { AsciiTable } from '@/components/guide/ascii-table';
 import { ChecksumExample } from '@/components/guide/checksum-example';
+import { DecryptExample } from '@/components/guide/decrypt-example';
+import { EncryptExample } from '@/components/guide/encrypt-example';
 import { GuideCard } from '@/components/guide/guide-card';
-import { HandExample } from '@/components/guide/hand-example';
+import { HandSection } from '@/components/guide/hand-section';
 import { WorkflowDiagram } from '@/components/guide/workflow-diagram';
 
-const handSteps = [
+const encryptSteps = [
   'Write each character as its 3-digit code from the ASCII table below.',
   'Get one random digit (0–9) for each of those digits. This is your Key.',
   'Subtract the Key, digit by digit, adding 10 when the result is below zero. This is your Cipher.',
-  'To decrypt, add the Cipher and Key digit by digit, keep only the last digit, and look up each group of 3.',
+];
+
+const decryptSteps = [
+  'Add the Cipher and Key, digit by digit, and keep only the last digit of each sum.',
+  'Split the result into groups of 3 and look up each group in the ASCII table below.',
 ];
 
 export function GuideContent() {
@@ -17,16 +23,18 @@ export function GuideContent() {
       <GuideCard title="Overview">
         <WorkflowDiagram />
       </GuideCard>
-      <GuideCard title="By hand">
-        <div className="grid gap-6 desktop:grid-cols-2 print:grid-cols-2">
-          <ol className="grid list-decimal content-start gap-2 pl-5">
-            {handSteps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          <HandExample />
-        </div>
-      </GuideCard>
+      <div className="grid gap-4 desktop:grid-cols-2 print:grid-cols-2">
+        <GuideCard title="Encrypt by hand">
+          <HandSection steps={encryptSteps}>
+            <EncryptExample />
+          </HandSection>
+        </GuideCard>
+        <GuideCard title="Decrypt by hand">
+          <HandSection steps={decryptSteps}>
+            <DecryptExample />
+          </HandSection>
+        </GuideCard>
+      </div>
       <GuideCard title="Keep it safe">
         <ul className="grid list-disc gap-2 pl-5">
           <li>Use each Key once, and never make up its digits yourself.</li>

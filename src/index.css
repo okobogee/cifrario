@@ -151,6 +151,90 @@
   }
 }
 
+/* Cipher and Key face each other with level zigzag edges. The mask clips the ring, so the outline is redrawn inside,
+   in opaque colors: translucent ones add up where the teeth cross the sides. */
+@media screen {
+  .zigzag-pair {
+    --outline: color-mix(in srgb, var(--foreground) 10%, var(--card));
+    --tooth: 8px;
+    gap: 0;
+  }
+  :is(.zigzag-bottom, .zigzag-top) {
+    position: relative;
+    box-shadow: none;
+  }
+  :is(.zigzag-bottom, .zigzag-top)::before,
+  :is(.zigzag-bottom, .zigzag-top)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  :is(.zigzag-bottom, .zigzag-top)::after {
+    border: 1px solid var(--outline);
+    border-radius: inherit;
+  }
+  :is(.zigzag-bottom, .zigzag-top)::before {
+    height: calc(var(--tooth) + 2px);
+    background: var(--outline);
+    mask-size: calc(2 * var(--tooth)) 100%;
+  }
+  .zigzag-bottom {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: calc(var(--card-spacing, 0px) + var(--tooth));
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+  }
+  .zigzag-bottom::before {
+    top: auto;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -2 16 10'%3E%3Cpath d='M-8 8 0 0 8 8 16 0 24 8' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+    mask-position: 50% 100%;
+  }
+  .zigzag-bottom::after {
+    border-bottom: 0;
+  }
+  .zigzag-top {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    padding-top: calc(var(--card-spacing, 0px) + var(--tooth));
+    mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) calc(50% + var(--tooth)) /
+      calc(2 * var(--tooth)) 100%;
+  }
+  .zigzag-top::before {
+    bottom: auto;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M-8 8 0 0 8 8 16 0 24 8' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+    mask-position: 50% 0;
+  }
+  .zigzag-top::after {
+    border-top: 0;
+  }
+
+  /* Fields draw their border the same way, so the focus and error colors follow the teeth. */
+  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top) {
+    --outline: var(--input);
+    border-color: transparent;
+  }
+  .dark [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top) {
+    --outline: color-mix(in srgb, var(--foreground) 19%, var(--background));
+  }
+  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top):has(:focus-visible) {
+    --outline: var(--ring);
+  }
+  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top):has([aria-invalid='true']) {
+    --outline: var(--destructive);
+  }
+  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top)::before,
+  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top)::after {
+    inset: -1px;
+  }
+  [data-slot='input-group'].zigzag-bottom::before {
+    top: auto;
+  }
+  [data-slot='input-group'].zigzag-top::before {
+    bottom: auto;
+  }
+}
+
 @page {
   margin: 12mm;
 }

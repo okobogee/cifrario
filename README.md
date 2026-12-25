@@ -8,7 +8,7 @@ Everything runs in your browser. Your Plaintext, Cipher and Key are never sent o
 
 ## How it works
 
-### Encrypting
+### Encrypt by hand
 
 1. Write each character of the Plaintext as its 3-digit ASCII code: `H` is `072`.
 2. Get one random digit (0–9) for each of those digits. This is the Key.
@@ -26,12 +26,16 @@ The first digit of `i` is 1 − 9, which is below zero, so work out 11 − 9 = 2
 
 The app takes the Key digits from the browser's secure random generator (`crypto.getRandomValues`). It accepts printable ASCII, tabs and line breaks, and turns curly quotes, long dashes, ellipses and special spaces into their ASCII forms.
 
-### Decrypting
+### Decrypt by hand
 
 1. Add the Cipher and the Key digit by digit, and keep only the last digit of each sum: 2 + 9 = 11, so keep 1.
 2. Split the result into groups of 3 and look up each group in the table below.
 
-In the example, `977 279 651` plus `105 936 482` gives `072 105 033`, which reads `Hi!`.
+|           | `H` | `i` | `!` |
+| --------- | --- | --- | --- |
+| Cipher    | 977 | 279 | 651 |
+| Key       | 105 | 936 | 482 |
+| Plaintext | 072 | 105 | 033 |
 
 ### Checksums
 

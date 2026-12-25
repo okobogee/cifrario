@@ -7,17 +7,27 @@ type Props = {
   digits: string;
   checksum: string;
   invalid: boolean;
+  className: string;
   onDigitsChange: (value: string) => void;
   onChecksumChange: (value: string) => void;
 };
 
-export function DigitField({ name, title, digits, checksum, invalid, onDigitsChange, onChecksumChange }: Props) {
+export function DigitField({
+  name,
+  title,
+  digits,
+  checksum,
+  invalid,
+  className,
+  onDigitsChange,
+  onChecksumChange,
+}: Props) {
   const digitCount = digits.replace(/\D/g, '').length;
 
   return (
     // Only the borders turn red: the typed digits stay readable.
     <Field data-invalid={invalid} className="data-[invalid=true]:text-foreground">
-      <InputGroup>
+      <InputGroup className={className}>
         {/* Replaces the addon's own click handler, which would focus the checksum input. */}
         <InputGroupAddon
           align="block-start"

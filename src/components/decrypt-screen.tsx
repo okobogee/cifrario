@@ -9,8 +9,8 @@ import { useDecryption } from '@/hooks/use-decryption';
 import { useScrollIntoView } from '@/hooks/use-scroll-into-view';
 
 const fields = [
-  { name: 'cipher', label: 'Cipher' },
-  { name: 'key', label: 'Key' },
+  { name: 'cipher', label: 'Cipher', edge: 'zigzag-bottom' },
+  { name: 'key', label: 'Key', edge: 'zigzag-top' },
 ] as const;
 
 const decryptingHelp =
@@ -30,12 +30,13 @@ export function DecryptScreen() {
             Checksums are optional
           </FieldDescription>
         </SectionHeading>
-        <div className="grid gap-5">
-          {fields.map(({ name, label }) => (
+        <div className="zigzag-pair grid gap-5">
+          {fields.map(({ name, label, edge }) => (
             <DigitField
               key={name}
               name={name}
               title={label}
+              className={edge}
               digits={inputs[name]}
               checksum={inputs[`${name}Checksum`]}
               invalid={!!error?.fields.includes(name)}

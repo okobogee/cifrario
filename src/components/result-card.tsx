@@ -3,11 +3,13 @@ import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from
 import { calculateChecksum } from '@/lib/pad/calculate-checksum';
 import { splitIntoGroups } from '@/lib/pad/split-into-groups';
 
-export function ResultCard({ title, digits, outdated }: { title: string; digits: string; outdated: boolean }) {
+type Props = { title: string; digits: string; outdated: boolean; className: string };
+
+export function ResultCard({ title, digits, outdated, className }: Props) {
   const checksum = calculateChecksum(digits);
   const groups = splitIntoGroups(digits);
   return (
-    <Card size="sm" className={`print:break-inside-avoid print:last:break-before-page ${outdated ? 'opacity-50' : ''}`}>
+    <Card size="sm" className={`print:break-inside-avoid print:last:break-before-page ${className}`}>
       <CardHeader>
         <CardTitle className="text-sm">{title}</CardTitle>
         <CardAction className="-translate-y-1.5">
