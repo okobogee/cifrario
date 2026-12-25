@@ -1,13 +1,14 @@
 import { Eye, EyeOff } from "lucide-react"
 import { useId, useState, type ReactNode } from "react"
 import { CopyButton } from "@/components/copy-button"
-import { Field, FieldLabel } from "@/components/ui/field"
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupTextarea,
 } from "@/components/ui/input-group"
+import { replaceSmartPunctuation } from "@/lib/pad/replace-smart-punctuation"
 import { cn } from "@/lib/utils"
 
 type Props = {
@@ -19,13 +20,28 @@ type Props = {
 
 export function PlaintextField({ value, invalid, onChange, actions }: Props) {
   const [visible, setVisible] = useState(false)
+  const [replacedValue, setReplacedValue] = useState("")
   const id = useId()
+
+  function changeValue(field: HTMLTextAreaElement) {
+    const typed = field.value
+    const plain = replaceSmartPunctuation(typed)
+    if (plain !== typed) {
+      // Written to the field here, or React would move the cursor to the end.
+      const cursor = replaceSmartPunctuation(typed.slice(0, field.selectionStart)).length
+      field.value = plain
+      field.setSelectionRange(cursor, cursor)
+    }
+    setReplacedValue(plain !== typed ? plain : "")
+    onChange?.(plain)
+  }
+
   return (
     <Field data-invalid={invalid}>
       <div className="-mb-1 flex h-6 items-center">
         <FieldLabel htmlFor={id}>Plaintext</FieldLabel>
       </div>
-      <InputGroup>
+      <InputGroup className="min-[860px]:min-h-[188px]">
         <InputGroupTextarea
           id={id}
           className={cn("min-h-28 font-mono break-all", !visible && "[-webkit-text-security:disc]")}
@@ -36,7 +52,7 @@ export function PlaintextField({ value, invalid, onChange, actions }: Props) {
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          onChange={(event) => onChange?.(event.target.value)}
+          onChange={(event) => changeValue(event.target)}
         />
         <InputGroupAddon align="block-end">
           {actions}
@@ -52,6 +68,11 @@ export function PlaintextField({ value, invalid, onChange, actions }: Props) {
           </div>
         </InputGroupAddon>
       </InputGroup>
+      {value && value === replacedValue && (
+        <FieldDescription role="status">
+          Curly quotes, long dashes and ellipses were changed to plain ones.
+        </FieldDescription>
+      )}
     </Field>
   )
 }

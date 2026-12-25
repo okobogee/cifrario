@@ -35,7 +35,7 @@ export function DigitField({
         </InputGroupAddon>
         <InputGroupTextarea
           id={name}
-          // The word spacing makes a typed space as wide as the gap between groups in the result cards.
+          // The word spacing makes a typed space as wide as the one between groups in the result cards.
           className="min-h-15.5 px-3.75 pt-0 pb-3.5 font-mono leading-7 [word-spacing:calc(1rem-1ch)] placeholder:[word-spacing:normal] md:leading-6"
           placeholder="Enter the digits"
           inputMode="numeric"

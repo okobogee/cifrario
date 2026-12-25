@@ -1,4 +1,4 @@
-import { Download, FileText, Menu } from "lucide-react"
+import { CircleQuestionMark, Download, Heart, Menu } from "lucide-react"
 import type { Ref } from "react"
 import { GithubIcon } from "@/components/github-icon"
 import { Button } from "@/components/ui/button"
@@ -13,9 +13,13 @@ import { downloadLink, githubUrl, isOfflineCopy } from "@/lib/header-links"
 
 const itemClass = "py-2.5"
 
-type Props = { buttonRef: Ref<HTMLButtonElement>; onOpenGuide: () => void }
+type Props = {
+  buttonRef: Ref<HTMLButtonElement>
+  onOpenGuide: () => void
+  onOpenDonate: () => void
+}
 
-export function HeaderMenu({ buttonRef, onOpenGuide }: Props) {
+export function HeaderMenu({ buttonRef, onOpenGuide, onOpenDonate }: Props) {
   const { label, Icon, toggleTheme } = useThemeSwitch()
   return (
     <DropdownMenu>
@@ -24,7 +28,7 @@ export function HeaderMenu({ buttonRef, onOpenGuide }: Props) {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto">
         <DropdownMenuItem className={itemClass} onClick={onOpenGuide}>
-          <FileText /> How it works
+          <CircleQuestionMark /> How it works
         </DropdownMenuItem>
         {!isOfflineCopy && (
           <DropdownMenuItem
@@ -40,6 +44,9 @@ export function HeaderMenu({ buttonRef, onOpenGuide }: Props) {
           render={<a href={githubUrl} target="_blank" rel="noreferrer" />}
         >
           <GithubIcon /> GitHub
+        </DropdownMenuItem>
+        <DropdownMenuItem className={itemClass} onClick={onOpenDonate}>
+          <Heart /> Donate
         </DropdownMenuItem>
         <DropdownMenuItem className={itemClass} onClick={toggleTheme}>
           <Icon /> {label}

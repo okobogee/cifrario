@@ -14,17 +14,15 @@ export function ResultCard({ title, digits }: { title: string; digits: string })
   const checksum = calculateChecksum(digits)
   const groups = splitIntoGroups(digits)
   return (
-    <Card size="sm">
+    <Card size="sm" className="print:break-inside-avoid print:last:break-before-page">
       <CardHeader>
         <CardTitle className="text-sm">{title}</CardTitle>
         <CardAction className="-translate-y-1.5">
           <CopyButton value={groups.join(" ")} label={title} />
         </CardAction>
       </CardHeader>
-      <CardContent className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-base md:text-sm">
-        {groups.map((group, index) => (
-          <span key={index}>{group}</span>
-        ))}
+      <CardContent className="font-mono text-base leading-7 [word-spacing:calc(1rem-1ch)] md:text-sm md:leading-6">
+        {groups.join(" ")}
       </CardContent>
       <CardFooter className="justify-between border-t">
         <p className="font-medium text-muted-foreground">

@@ -5,9 +5,9 @@ import { GuideColumn } from "@/components/guide/guide-column"
 import { DecryptExample, EncryptExample } from "@/components/guide/guide-example"
 
 const encryptSteps = [
-  "Write each character as its 3-digit code from the table below.",
-  "Roll a 10-sided die (0–9) once per digit. This is your Key.",
-  "Subtract the Key from the Plaintext, digit by digit. Below zero, add 10. This is your Cipher.",
+  "Write each character as its 3-digit code from the ASCII table at the bottom.",
+  "Get one random digit (0–9) for each digit of the Plaintext. This is your Key.",
+  "Subtract the Key from the Plaintext, digit by digit. If the Plaintext digit is smaller, add 10 to it first. This is your Cipher.",
 ]
 
 const decryptSteps = [
@@ -36,14 +36,14 @@ export function GuideContent() {
       </div>
       <GuideCard title="Keep it safe">
         <ul className="grid list-disc gap-2 pl-5">
-          <li>Use each Key once, and never make up its digits yourself.</li>
+          <li>Use each Key once. Get its digits from a secure random generator, never make them up.</li>
           <li>Store the Cipher and Key apart.</li>
+          <li>After encrypting by hand, destroy your working notes.</li>
           <li>
             To check a copy, add its 3-digit groups. The last three digits of the total are the
-            checksum.
+            checksum. It catches any single wrong digit, but not groups in the wrong order.
             <ChecksumExample />
           </li>
-          <li>Keep a printout of this page with your backups.</li>
         </ul>
       </GuideCard>
       <GuideCard title="Character codes (ASCII)">

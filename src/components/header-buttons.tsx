@@ -1,4 +1,4 @@
-import { Download, FileText } from "lucide-react"
+import { CircleQuestionMark, Download, Heart } from "lucide-react"
 import { GithubIcon } from "@/components/github-icon"
 import { ModeToggle } from "@/components/mode-toggle"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -27,7 +27,9 @@ function DownloadButton() {
   )
 }
 
-export function HeaderButtons({ onOpenGuide }: { onOpenGuide: () => void }) {
+type Props = { onOpenGuide: () => void; onOpenDonate: () => void }
+
+export function HeaderButtons({ onOpenGuide, onOpenDonate }: Props) {
   return (
     <>
       <Separator orientation="vertical" className="mr-3" />
@@ -38,7 +40,7 @@ export function HeaderButtons({ onOpenGuide }: { onOpenGuide: () => void }) {
         title="How it works"
         onClick={onOpenGuide}
       >
-        <FileText />
+        <CircleQuestionMark />
       </Button>
       {!isOfflineCopy && <DownloadButton />}
       <a
@@ -51,6 +53,9 @@ export function HeaderButtons({ onOpenGuide }: { onOpenGuide: () => void }) {
       >
         <GithubIcon />
       </a>
+      <Button variant="ghost" size="icon" aria-label="Donate" title="Donate" onClick={onOpenDonate}>
+        <Heart />
+      </Button>
       <ModeToggle />
     </>
   )

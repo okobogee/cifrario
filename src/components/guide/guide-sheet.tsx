@@ -41,7 +41,18 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
         >
           <div className={`${columnClass} flex flex-col gap-6 px-5 py-6 min-[860px]:px-8 print:px-0`}>
             <SheetDescription>
-              You need both the Cipher and the Key to get your text back. Pen and paper is enough.
+              Cifrario Text encrypts your text with a{" "}
+              <a
+                href="https://en.wikipedia.org/wiki/One-time_pad"
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                one-time pad
+              </a>
+              . Each character becomes three digits, and a random Key turns them into the Cipher
+              using modulo 10 arithmetic: digits wrap around between 9 and 0. You need both the
+              Cipher and the Key to get your text back. Pen and paper is enough.
             </SheetDescription>
             <GuideContent />
           </div>
