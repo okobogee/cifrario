@@ -1,10 +1,10 @@
-import { Check, Copy } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { useCopyFeedback } from "@/hooks/use-copy-feedback"
+import { Check, Copy } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { useCopyFeedback } from '@/hooks/use-copy-feedback';
 
 export function CopyButton({ value, label }: { value: string; label: string }) {
-  const { copied, failed, copy, dismiss } = useCopyFeedback()
+  const { copied, failed, copy, dismiss } = useCopyFeedback();
   return (
     <Popover open={failed} onOpenChange={(open) => !open && dismiss()}>
       <PopoverTrigger
@@ -15,12 +15,12 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
       >
         {copied ? <Check /> : <Copy />}
         <span className="sr-only" role="status">
-          {copied ? "Copied" : ""}
+          {copied ? 'Copied' : ''}
         </span>
       </PopoverTrigger>
       <PopoverContent className="w-56" role="alert">
         Couldn't copy. Select the text and copy it yourself.
       </PopoverContent>
     </Popover>
-  )
+  );
 }

@@ -1,7 +1,7 @@
-import { SlidersHorizontal } from "lucide-react"
-import { useState } from "react"
-import { GeneratorFields, type GeneratorFieldsProps } from "@/components/generator-fields"
-import { Button } from "@/components/ui/button"
+import { SlidersHorizontal } from 'lucide-react';
+import { useState } from 'react';
+import { GeneratorFields, type GeneratorFieldsProps } from '@/components/generator-fields';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogClose,
@@ -10,7 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from '@/components/ui/dialog';
 import {
   Drawer,
   DrawerClose,
@@ -19,16 +19,16 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@/components/ui/drawer"
-import { InputGroupButton } from "@/components/ui/input-group"
-import { useMediaQuery } from "@/hooks/use-media-query"
+} from '@/components/ui/drawer';
+import { InputGroupButton } from '@/components/ui/input-group';
+import { useMediaQuery } from '@/hooks/use-media-query';
 
-const title = "Generator Settings"
-const trigger = <InputGroupButton size="icon-sm" aria-label={title} />
+const title = 'Generator Settings';
+const trigger = <InputGroupButton size="icon-sm" aria-label={title} />;
 
 export function GeneratorSettings(props: GeneratorFieldsProps) {
-  const [open, setOpen] = useState(false)
-  const isDesktop = useMediaQuery("(min-width: 860px)")
+  const [open, setOpen] = useState(false);
+  const isDesktop = useMediaQuery('(min-width: 860px)');
 
   if (isDesktop) {
     return (
@@ -46,7 +46,7 @@ export function GeneratorSettings(props: GeneratorFieldsProps) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    )
+    );
   }
 
   return (
@@ -66,5 +66,5 @@ export function GeneratorSettings(props: GeneratorFieldsProps) {
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
-  )
+  );
 }

@@ -1,13 +1,13 @@
-import type { ReactNode } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import type { ReactNode } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
-type Props = { title: string; description: string; steps: string[]; children: ReactNode }
+type Props = { title: string; description: string; steps: string[]; children: ReactNode };
 
 export function GuideColumn({ title, description, steps, children }: Props) {
   return (
     <Card
       size="sm"
-      className="print:break-inside-avoid min-[860px]:row-span-3 min-[860px]:grid min-[860px]:grid-rows-subgrid print:row-span-3 print:grid print:grid-rows-subgrid"
+      className="min-[860px]:row-span-3 min-[860px]:grid min-[860px]:grid-rows-subgrid print:row-span-3 print:grid print:break-inside-avoid print:grid-rows-subgrid"
     >
       <CardHeader>
         <CardTitle>{title}</CardTitle>
@@ -22,5 +22,5 @@ export function GuideColumn({ title, description, steps, children }: Props) {
       </CardContent>
       <CardContent>{children}</CardContent>
     </Card>
-  )
+  );
 }

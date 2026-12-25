@@ -1,35 +1,25 @@
-import { Field, FieldLabel } from "@/components/ui/field"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  InputGroupTextarea,
-} from "@/components/ui/input-group"
+import { Field, FieldLabel } from '@/components/ui/field';
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea } from '@/components/ui/input-group';
 
 type Props = {
-  name: string
-  title: string
-  digits: string
-  checksum: string
-  invalid: boolean
-  onDigitsChange: (value: string) => void
-  onChecksumChange: (value: string) => void
-}
+  name: string;
+  title: string;
+  digits: string;
+  checksum: string;
+  invalid: boolean;
+  onDigitsChange: (value: string) => void;
+  onChecksumChange: (value: string) => void;
+};
 
-export function DigitField({
-  name,
-  title,
-  digits,
-  checksum,
-  invalid,
-  onDigitsChange,
-  onChecksumChange,
-}: Props) {
+export function DigitField({ name, title, digits, checksum, invalid, onDigitsChange, onChecksumChange }: Props) {
   return (
     <Field data-invalid={invalid}>
       <InputGroup>
         <InputGroupAddon align="block-start" className="px-3.75 pt-3.75 pb-6.5">
-          <FieldLabel htmlFor={name} className="w-full leading-5 text-foreground group-data-[invalid=true]/field:text-destructive">
+          <FieldLabel
+            htmlFor={name}
+            className="w-full leading-5 text-foreground group-data-[invalid=true]/field:text-destructive"
+          >
             {title}
           </FieldLabel>
         </InputGroupAddon>
@@ -46,7 +36,9 @@ export function DigitField({
           onChange={(event) => onDigitsChange(event.target.value)}
         />
         <InputGroupAddon align="block-end" className="gap-3 border-t px-3.75 pb-4.75 [.border-t]:pt-5">
-          <FieldLabel htmlFor={`${name}Checksum`} className="leading-5">Checksum</FieldLabel>
+          <FieldLabel htmlFor={`${name}Checksum`} className="leading-5">
+            Checksum
+          </FieldLabel>
           <InputGroupInput
             id={`${name}Checksum`}
             aria-label={`${title} checksum`}
@@ -55,12 +47,10 @@ export function DigitField({
             inputMode="numeric"
             autoComplete="off"
             value={checksum}
-            onChange={(event) =>
-              onChecksumChange(event.target.value.replace(/\D/g, "").slice(0, 3))
-            }
+            onChange={(event) => onChecksumChange(event.target.value.replace(/\D/g, '').slice(0, 3))}
           />
         </InputGroupAddon>
       </InputGroup>
     </Field>
-  )
+  );
 }

@@ -1,35 +1,31 @@
-import { SettingField } from "@/components/setting-field"
-import { Stepper } from "@/components/stepper"
-import { Field, FieldError, FieldGroup, FieldTitle } from "@/components/ui/field"
-import { Slider } from "@/components/ui/slider"
-import { Switch } from "@/components/ui/switch"
-import {
-  characterTypes,
-  validateGeneratorOptions,
-  type GeneratorOptions,
-} from "@/lib/generator/generator-options"
+import { SettingField } from '@/components/setting-field';
+import { Stepper } from '@/components/stepper';
+import { Field, FieldError, FieldGroup, FieldTitle } from '@/components/ui/field';
+import { Slider } from '@/components/ui/slider';
+import { Switch } from '@/components/ui/switch';
+import { characterTypes, validateGeneratorOptions, type GeneratorOptions } from '@/lib/generator/generator-options';
 
 export type GeneratorFieldsProps = {
-  options: GeneratorOptions
-  onChange: (options: GeneratorOptions) => void
-}
+  options: GeneratorOptions;
+  onChange: (options: GeneratorOptions) => void;
+};
 
 const switches = [
   ...characterTypes,
   {
-    option: "avoidAmbiguous",
-    label: "Avoid ambiguous characters",
-    help: "Leaves out look-alike characters: I, O, l, 0 and 1.",
+    option: 'avoidAmbiguous',
+    label: 'Avoid ambiguous characters',
+    help: 'Leaves out look-alike characters: I, O, l, 0 and 1.',
   },
-] as const
+] as const;
 
 const minimums = [
-  { option: "minimumNumbers", type: "includeNumbers", label: "Minimum numbers" },
-  { option: "minimumSpecial", type: "includeSpecial", label: "Minimum special characters" },
-] as const
+  { option: 'minimumNumbers', type: 'includeNumbers', label: 'Minimum numbers' },
+  { option: 'minimumSpecial', type: 'includeSpecial', label: 'Minimum special characters' },
+] as const;
 
 export function GeneratorFields({ options, onChange }: GeneratorFieldsProps) {
-  const update = (changes: Partial<GeneratorOptions>) => onChange({ ...options, ...changes })
+  const update = (changes: Partial<GeneratorOptions>) => onChange({ ...options, ...changes });
   return (
     <FieldGroup className="gap-4">
       <Field>
@@ -50,7 +46,7 @@ export function GeneratorFields({ options, onChange }: GeneratorFieldsProps) {
           key={setting.option}
           id={setting.option}
           label={setting.label}
-          help={"help" in setting ? setting.help : undefined}
+          help={'help' in setting ? setting.help : undefined}
         >
           <Switch
             id={setting.option}
@@ -79,5 +75,5 @@ export function GeneratorFields({ options, onChange }: GeneratorFieldsProps) {
       ))}
       <FieldError>{validateGeneratorOptions(options)}</FieldError>
     </FieldGroup>
-  )
+  );
 }

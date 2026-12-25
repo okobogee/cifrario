@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import type { ReactNode } from 'react';
 
 export function SectionHeading({ title, children }: { title: string; children?: ReactNode }) {
   return (
@@ -6,5 +6,5 @@ export function SectionHeading({ title, children }: { title: string; children?: 
       <h2 className="text-sm font-medium">{title}</h2>
       {children}
     </div>
-  )
+  );
 }

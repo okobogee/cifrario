@@ -7,19 +7,19 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import type { Confirmation } from "@/hooks/use-confirmation"
+} from '@/components/ui/alert-dialog';
+import type { Confirmation } from '@/hooks/use-confirmation';
 
 type Props = {
-  confirmation?: Confirmation
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
+  confirmation?: Confirmation;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
 
 export function ConfirmDialog({ confirmation, open, onOpenChange }: Props) {
   function confirm() {
-    confirmation?.onConfirm()
-    onOpenChange(false)
+    confirmation?.onConfirm();
+    onOpenChange(false);
   }
 
   return (
@@ -35,5 +35,5 @@ export function ConfirmDialog({ confirmation, open, onOpenChange }: Props) {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

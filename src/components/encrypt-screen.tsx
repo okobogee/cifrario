@@ -1,58 +1,57 @@
-import { RefreshCw, Trash2 } from "lucide-react"
-import { useState } from "react"
-import { ConfirmDialog } from "@/components/confirm-dialog"
-import { EmptyPanel } from "@/components/empty-panel"
-import { GeneratorSettings } from "@/components/generator-settings"
-import { InfoButton } from "@/components/info-button"
-import { PlaintextField } from "@/components/plaintext-field"
-import { ResultCard } from "@/components/result-card"
-import { SectionHeading } from "@/components/section-heading"
-import { Button } from "@/components/ui/button"
-import { FieldError, FieldGroup } from "@/components/ui/field"
-import { InputGroupButton } from "@/components/ui/input-group"
-import { useConfirmation } from "@/hooks/use-confirmation"
-import { useEncryption } from "@/hooks/use-encryption"
-import { usePasswordGenerator } from "@/hooks/use-password-generator"
-import { useScrollIntoView } from "@/hooks/use-scroll-into-view"
+import { RefreshCw, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { ConfirmDialog } from '@/components/confirm-dialog';
+import { EmptyPanel } from '@/components/empty-panel';
+import { GeneratorSettings } from '@/components/generator-settings';
+import { InfoButton } from '@/components/info-button';
+import { PlaintextField } from '@/components/plaintext-field';
+import { ResultCard } from '@/components/result-card';
+import { SectionHeading } from '@/components/section-heading';
+import { Button } from '@/components/ui/button';
+import { FieldError, FieldGroup } from '@/components/ui/field';
+import { InputGroupButton } from '@/components/ui/input-group';
+import { useConfirmation } from '@/hooks/use-confirmation';
+import { useEncryption } from '@/hooks/use-encryption';
+import { usePasswordGenerator } from '@/hooks/use-password-generator';
+import { useScrollIntoView } from '@/hooks/use-scroll-into-view';
 
 const resultsHelp =
-  "Your Plaintext is split into a Cipher and a Key. You need both to get the Plaintext back, so store them in different places. Either one alone reveals only the length of the Plaintext.\n\nEach checksum is the last three digits of the sum of the 3‑digit groups in the Cipher or Key. Use it to check that you copied the digits correctly."
+  'Your Plaintext is split into a Cipher and a Key. You need both to get the Plaintext back, so store them in different places. Either one alone reveals only the length of the Plaintext.\n\nEach checksum is the last three digits of the sum of the 3‑digit groups in the Cipher or Key. Use it to check that you copied the digits correctly.';
 
 export function EncryptScreen() {
-  const { password, changePassword, result, error, encrypt, clear } = useEncryption()
-  const generator = usePasswordGenerator(changePassword)
-  const { confirmIf, confirmation, open, setOpen } = useConfirmation()
-  const [clearCount, setClearCount] = useState(0)
-  const hasResult = !!result
-  const resultsRef = useScrollIntoView<HTMLElement>(result)
+  const { password, changePassword, result, error, encrypt, clear } = useEncryption();
+  const generator = usePasswordGenerator(changePassword);
+  const { confirmIf, confirmation, open, setOpen } = useConfirmation();
+  const [clearCount, setClearCount] = useState(0);
+  const hasResult = !!result;
+  const resultsRef = useScrollIntoView<HTMLElement>(result);
 
   const requestEncrypt = () =>
     confirmIf(hasResult, {
-      title: "Make a new Cipher and Key?",
-      description:
-        "The new ones won't work with the current ones. If you saved either one, save both again.",
-      action: "Replace",
+      title: 'Make a new Cipher and Key?',
+      description: "The new ones won't work with the current ones. If you saved either one, save both again.",
+      action: 'Replace',
       onConfirm: encrypt,
-    })
+    });
 
   const requestGenerate = () =>
     confirmIf(hasResult, {
-      title: "Replace the Plaintext?",
-      description: "Your Plaintext, Cipher and Key will be removed.",
-      action: "Replace",
+      title: 'Replace the Plaintext?',
+      description: 'Your Plaintext, Cipher and Key will be removed.',
+      action: 'Replace',
       onConfirm: generator.generate,
-    })
+    });
 
   const requestClear = () =>
     confirmIf(hasResult, {
-      title: "Clear everything?",
-      description: "Your Plaintext, Cipher and Key will be removed.",
-      action: "Clear",
+      title: 'Clear everything?',
+      description: 'Your Plaintext, Cipher and Key will be removed.',
+      action: 'Clear',
       onConfirm: () => {
-        clear()
-        setClearCount(clearCount + 1)
+        clear();
+        setClearCount(clearCount + 1);
       },
-    })
+    });
 
   return (
     <div className="grid items-start gap-8 min-[860px]:grid-cols-[400px_1fr] min-[860px]:gap-12">
@@ -100,5 +99,5 @@ export function EncryptScreen() {
       )}
       <ConfirmDialog confirmation={confirmation} open={open} onOpenChange={setOpen} />
     </div>
-  )
+  );
 }

@@ -1,26 +1,26 @@
-import { CircleQuestionMark, Download, Heart, Menu } from "lucide-react"
-import type { Ref } from "react"
-import { GithubIcon } from "@/components/github-icon"
-import { Button } from "@/components/ui/button"
+import { CircleQuestionMark, Download, Heart, Menu } from 'lucide-react';
+import type { Ref } from 'react';
+import { GithubIcon } from '@/components/github-icon';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { useThemeSwitch } from "@/hooks/use-theme-switch"
-import { downloadLink, githubUrl, isOfflineCopy } from "@/lib/header-links"
+} from '@/components/ui/dropdown-menu';
+import { useThemeSwitch } from '@/hooks/use-theme-switch';
+import { downloadLink, githubUrl, isOfflineCopy } from '@/lib/header-links';
 
-const itemClass = "py-2.5"
+const itemClass = 'py-2.5';
 
 type Props = {
-  buttonRef: Ref<HTMLButtonElement>
-  onOpenGuide: () => void
-  onOpenDonate: () => void
-}
+  buttonRef: Ref<HTMLButtonElement>;
+  onOpenGuide: () => void;
+  onOpenDonate: () => void;
+};
 
 export function HeaderMenu({ buttonRef, onOpenGuide, onOpenDonate }: Props) {
-  const { label, Icon, toggleTheme } = useThemeSwitch()
+  const { label, Icon, toggleTheme } = useThemeSwitch();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger ref={buttonRef} render={<Button variant="ghost" size="icon" aria-label="Menu" />}>
@@ -39,10 +39,7 @@ export function HeaderMenu({ buttonRef, onOpenGuide, onOpenDonate }: Props) {
             <Download /> Download for offline use
           </DropdownMenuItem>
         )}
-        <DropdownMenuItem
-          className={itemClass}
-          render={<a href={githubUrl} target="_blank" rel="noreferrer" />}
-        >
+        <DropdownMenuItem className={itemClass} render={<a href={githubUrl} target="_blank" rel="noreferrer" />}>
           <GithubIcon /> GitHub
         </DropdownMenuItem>
         <DropdownMenuItem className={itemClass} onClick={onOpenDonate}>
@@ -53,5 +50,5 @@ export function HeaderMenu({ buttonRef, onOpenGuide, onOpenDonate }: Props) {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }

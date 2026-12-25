@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableRow } from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHead, TableRow } from '@/components/ui/table';
 
 export function ExampleTable({ rows }: { rows: [string, string[]][] }) {
   return (
@@ -18,5 +18,5 @@ export function ExampleTable({ rows }: { rows: [string, string[]][] }) {
         ))}
       </TableBody>
     </Table>
-  )
+  );
 }

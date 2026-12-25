@@ -1,5 +1,5 @@
-import { CopyButton } from "@/components/copy-button"
-import { donationAddresses } from "@/lib/donation-addresses"
+import { CopyButton } from '@/components/copy-button';
+import { donationAddresses } from '@/lib/donation-addresses';
 
 export function DonationList() {
   return (
@@ -14,5 +14,5 @@ export function DonationList() {
         </li>
       ))}
     </ul>
-  )
+  );
 }

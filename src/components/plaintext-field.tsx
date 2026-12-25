@@ -1,39 +1,34 @@
-import { Eye, EyeOff } from "lucide-react"
-import { useId, useState, type ReactNode } from "react"
-import { CopyButton } from "@/components/copy-button"
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupTextarea,
-} from "@/components/ui/input-group"
-import { replaceSmartPunctuation } from "@/lib/pad/replace-smart-punctuation"
-import { cn } from "@/lib/utils"
+import { Eye, EyeOff } from 'lucide-react';
+import { useId, useState, type ReactNode } from 'react';
+import { CopyButton } from '@/components/copy-button';
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '@/components/ui/input-group';
+import { replaceSmartPunctuation } from '@/lib/pad/replace-smart-punctuation';
+import { cn } from '@/lib/utils';
 
 type Props = {
-  value: string
-  invalid?: boolean
-  onChange?: (value: string) => void
-  actions?: ReactNode
-}
+  value: string;
+  invalid?: boolean;
+  onChange?: (value: string) => void;
+  actions?: ReactNode;
+};
 
 export function PlaintextField({ value, invalid, onChange, actions }: Props) {
-  const [visible, setVisible] = useState(false)
-  const [replacedValue, setReplacedValue] = useState("")
-  const id = useId()
+  const [visible, setVisible] = useState(false);
+  const [replacedValue, setReplacedValue] = useState('');
+  const id = useId();
 
   function changeValue(field: HTMLTextAreaElement) {
-    const typed = field.value
-    const plain = replaceSmartPunctuation(typed)
+    const typed = field.value;
+    const plain = replaceSmartPunctuation(typed);
     if (plain !== typed) {
       // Written to the field here, or React would move the cursor to the end.
-      const cursor = replaceSmartPunctuation(typed.slice(0, field.selectionStart)).length
-      field.value = plain
-      field.setSelectionRange(cursor, cursor)
+      const cursor = replaceSmartPunctuation(typed.slice(0, field.selectionStart)).length;
+      field.value = plain;
+      field.setSelectionRange(cursor, cursor);
     }
-    setReplacedValue(plain !== typed ? plain : "")
-    onChange?.(plain)
+    setReplacedValue(plain !== typed ? plain : '');
+    onChange?.(plain);
   }
 
   return (
@@ -44,7 +39,7 @@ export function PlaintextField({ value, invalid, onChange, actions }: Props) {
       <InputGroup className="min-[860px]:min-h-[188px]">
         <InputGroupTextarea
           id={id}
-          className={cn("min-h-28 font-mono break-all", !visible && "[-webkit-text-security:disc]")}
+          className={cn('min-h-28 font-mono break-all', !visible && '[-webkit-text-security:disc]')}
           value={value}
           aria-invalid={invalid}
           readOnly={!onChange}
@@ -59,7 +54,7 @@ export function PlaintextField({ value, invalid, onChange, actions }: Props) {
           <div className="ml-auto flex">
             <InputGroupButton
               size="icon-sm"
-              aria-label={visible ? "Hide Plaintext" : "Show Plaintext"}
+              aria-label={visible ? 'Hide Plaintext' : 'Show Plaintext'}
               onClick={() => setVisible(!visible)}
             >
               {visible ? <EyeOff /> : <Eye />}
@@ -74,5 +69,5 @@ export function PlaintextField({ value, invalid, onChange, actions }: Props) {
         </FieldDescription>
       )}
     </Field>
-  )
+  );
 }

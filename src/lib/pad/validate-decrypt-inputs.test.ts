@@ -1,24 +1,24 @@
-import { describe, expect, it } from "vitest"
-import { validateDecryptInputs } from "./validate-decrypt-inputs"
+import { describe, expect, it } from 'vitest';
+import { validateDecryptInputs } from './validate-decrypt-inputs';
 
-const valid = { cipher: "977279", key: "105936", cipherChecksum: "256", keyChecksum: "041" }
+const valid = { cipher: '977279', key: '105936', cipherChecksum: '256', keyChecksum: '041' };
 
-describe("validateDecryptInputs", () => {
-  it("accepts matching checksums and empty ones", () => {
-    expect(validateDecryptInputs(valid)).toBeUndefined()
-    expect(validateDecryptInputs({ ...valid, cipherChecksum: "", keyChecksum: "" })).toBeUndefined()
-  })
+describe('validateDecryptInputs', () => {
+  it('accepts matching checksums and empty ones', () => {
+    expect(validateDecryptInputs(valid)).toBeUndefined();
+    expect(validateDecryptInputs({ ...valid, cipherChecksum: '', keyChecksum: '' })).toBeUndefined();
+  });
 
   it.each([
-    [{ cipher: "" }, "Fill in", ["cipher"]],
-    [{ cipher: "97727a" }, "digits only", ["cipher"]],
-    [{ cipher: "977" }, "same length", ["cipher", "key"]],
-    [{ cipher: "9772", key: "1059" }, "multiple of 3", ["cipher", "key"]],
-    [{ cipherChecksum: "000" }, "Cipher doesn't match", ["cipher"]],
-    [{ keyChecksum: "000" }, "Key doesn't match", ["key"]],
-  ])("rejects %o", (change, message, fields) => {
-    const error = validateDecryptInputs({ ...valid, ...change })
-    expect(error?.message).toMatch(message)
-    expect(error?.fields).toEqual(fields)
-  })
-})
+    [{ cipher: '' }, 'Fill in', ['cipher']],
+    [{ cipher: '97727a' }, 'digits only', ['cipher']],
+    [{ cipher: '977' }, 'same length', ['cipher', 'key']],
+    [{ cipher: '9772', key: '1059' }, 'multiple of 3', ['cipher', 'key']],
+    [{ cipherChecksum: '000' }, "Cipher doesn't match", ['cipher']],
+    [{ keyChecksum: '000' }, "Key doesn't match", ['key']],
+  ])('rejects %o', (change, message, fields) => {
+    const error = validateDecryptInputs({ ...valid, ...change });
+    expect(error?.message).toMatch(message);
+    expect(error?.fields).toEqual(fields);
+  });
+});

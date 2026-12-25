@@ -1,7 +1,7 @@
-import { AppHeader } from "@/components/app-header"
-import { DecryptScreen } from "@/components/decrypt-screen"
-import { EncryptScreen } from "@/components/encrypt-screen"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { AppHeader } from '@/components/app-header';
+import { DecryptScreen } from '@/components/decrypt-screen';
+import { EncryptScreen } from '@/components/encrypt-screen';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
 
 export default function App() {
   return (
@@ -17,5 +17,5 @@ export default function App() {
         </TabsContent>
       </Tabs>
     </main>
-  )
+  );
 }

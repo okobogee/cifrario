@@ -1,8 +1,8 @@
-import type { ReactNode } from "react"
-import { InfoButton } from "@/components/info-button"
-import { Field, FieldLabel } from "@/components/ui/field"
+import type { ReactNode } from 'react';
+import { InfoButton } from '@/components/info-button';
+import { Field, FieldLabel } from '@/components/ui/field';
 
-type Props = { id: string; label: string; help?: string; children: ReactNode }
+type Props = { id: string; label: string; help?: string; children: ReactNode };
 
 export function SettingField({ id, label, help, children }: Props) {
   return (
@@ -13,5 +13,5 @@ export function SettingField({ id, label, help, children }: Props) {
       </div>
       {children}
     </Field>
-  )
+  );
 }

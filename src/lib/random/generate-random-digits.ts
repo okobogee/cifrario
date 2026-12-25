@@ -1,4 +1,3 @@
-import { pickRandomIndex } from "./pick-random-index"
+import { pickRandomIndex } from './pick-random-index';
 
-export const generateRandomDigits = (length: number) =>
-  Array.from({ length }, () => pickRandomIndex(10)).join("")
+export const generateRandomDigits = (length: number) => Array.from({ length }, () => pickRandomIndex(10)).join('');

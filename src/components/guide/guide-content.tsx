@@ -1,19 +1,19 @@
-import { AsciiTable } from "@/components/guide/ascii-table"
-import { ChecksumExample } from "@/components/guide/checksum-example"
-import { GuideCard } from "@/components/guide/guide-card"
-import { GuideColumn } from "@/components/guide/guide-column"
-import { DecryptExample, EncryptExample } from "@/components/guide/guide-example"
+import { AsciiTable } from '@/components/guide/ascii-table';
+import { ChecksumExample } from '@/components/guide/checksum-example';
+import { GuideCard } from '@/components/guide/guide-card';
+import { GuideColumn } from '@/components/guide/guide-column';
+import { DecryptExample, EncryptExample } from '@/components/guide/guide-example';
 
 const encryptSteps = [
-  "Write each character as its 3-digit code from the ASCII table at the bottom.",
-  "Get one random digit (0–9) for each digit of the Plaintext. This is your Key.",
-  "Subtract the Key from the Plaintext, digit by digit. If the Plaintext digit is smaller, add 10 to it first. This is your Cipher.",
-]
+  'Write each character as its 3-digit code from the ASCII table at the bottom.',
+  'Get one random digit (0–9) for each digit of the Plaintext. This is your Key.',
+  'Subtract the Key from the Plaintext, digit by digit. If the Plaintext digit is smaller, add 10 to it first. This is your Cipher.',
+];
 
 const decryptSteps = [
-  "Add the Cipher and Key, digit by digit, keeping only the last digit.",
-  "Split into groups of 3 and look up each one.",
-]
+  'Add the Cipher and Key, digit by digit, keeping only the last digit.',
+  'Split into groups of 3 and look up each one.',
+];
 
 export function GuideContent() {
   return (
@@ -40,8 +40,8 @@ export function GuideContent() {
           <li>Store the Cipher and Key apart.</li>
           <li>After encrypting by hand, destroy your working notes.</li>
           <li>
-            To check a copy, add its 3-digit groups. The last three digits of the total are the
-            checksum. It catches any single wrong digit, but not groups in the wrong order.
+            To check a copy, add its 3-digit groups. The last three digits of the total are the checksum. It catches any
+            single wrong digit, but not groups in the wrong order.
             <ChecksumExample />
           </li>
         </ul>
@@ -50,5 +50,5 @@ export function GuideContent() {
         <AsciiTable />
       </GuideCard>
     </div>
-  )
+  );
 }

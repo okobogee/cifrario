@@ -1,15 +1,15 @@
-import { Minus, Plus } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Minus, Plus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 type Props = {
-  id: string
-  label: string
-  value: number
-  min: number
-  max: number
-  disabled: boolean
-  onChange: (value: number) => void
-}
+  id: string;
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  disabled: boolean;
+  onChange: (value: number) => void;
+};
 
 export function Stepper({ id, label, value, min, max, disabled, onChange }: Props) {
   return (
@@ -40,5 +40,5 @@ export function Stepper({ id, label, value, min, max, disabled, onChange }: Prop
         <Plus />
       </Button>
     </div>
-  )
+  );
 }

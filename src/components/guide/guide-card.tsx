@@ -1,5 +1,5 @@
-import type { ReactNode } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import type { ReactNode } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export function GuideCard({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -9,5 +9,5 @@ export function GuideCard({ title, children }: { title: string; children: ReactN
       </CardHeader>
       <CardContent>{children}</CardContent>
     </Card>
-  )
+  );
 }

@@ -1,9 +1,9 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef } from 'react';
 
 export function useScrollIntoView<Target extends HTMLElement = HTMLDivElement>(trigger: unknown) {
-  const ref = useRef<Target>(null)
+  const ref = useRef<Target>(null);
   useEffect(() => {
-    if (trigger) ref.current?.scrollIntoView({ block: "nearest" })
-  }, [trigger])
-  return ref
+    if (trigger) ref.current?.scrollIntoView({ block: 'nearest' });
+  }, [trigger]);
+  return ref;
 }
