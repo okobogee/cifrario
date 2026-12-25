@@ -42,7 +42,7 @@ export function GeneratorSettings(props: GeneratorFieldsProps) {
           </DialogHeader>
           <GeneratorFields {...props} />
           <DialogFooter>
-            <DialogClose render={<Button className="w-full" />}>Done</DialogClose>
+            <DialogClose render={<Button size="lg" className="px-8" />}>Done</DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>

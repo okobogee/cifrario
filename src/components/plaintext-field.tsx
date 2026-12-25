@@ -1,9 +1,10 @@
-import { Eye, EyeOff } from 'lucide-react';
+import { Binary, Eye, EyeOff } from 'lucide-react';
 import { useCallback, useId, useState, type ReactNode } from 'react';
 import { CopyButton } from '@/components/copy-button';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '@/components/ui/input-group';
 import { usePageHidden } from '@/hooks/use-page-hidden';
+import { formatAsciiCodes } from '@/lib/pad/format-ascii-codes';
 import { replaceSmartPunctuation } from '@/lib/pad/replace-smart-punctuation';
 import { cn } from '@/lib/utils';
 
@@ -18,8 +19,20 @@ type Props = {
 export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Props) {
   const [visible, setVisible] = useState(false);
   const [replacedValue, setReplacedValue] = useState('');
+  const [showCodes, setShowCodes] = useState(false);
+  // The codes are masked separately, so turning them off restores the Plaintext as it was.
+  const [codesMasked, setCodesMasked] = useState(false);
+  const revealed = showCodes ? !codesMasked : visible;
   const id = useId();
-  usePageHidden(useCallback(() => setVisible(false), []));
+  const codes = showCodes ? formatAsciiCodes(value) : '';
+  // Masking with CSS would also hide the spaces, which are the only places where the codes can wrap.
+  const shownCodes = revealed ? codes : codes.replace(/[^ ]/g, '•');
+  usePageHidden(
+    useCallback(() => {
+      setVisible(false);
+      setShowCodes(false);
+    }, []),
+  );
 
   function changeValue(field: HTMLTextAreaElement) {
     const typed = field.value;
@@ -45,11 +58,12 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Pr
           id={id}
           className={cn(
             'max-h-[calc(10lh+1rem)] min-h-28 font-mono break-all print:max-h-none [&::-webkit-scrollbar-track]:mt-4',
-            !visible && '[-webkit-text-security:disc]',
+            !revealed && !showCodes && '[-webkit-text-security:disc]',
+            showCodes && 'break-normal [word-spacing:calc(1rem-1ch)] print:invisible',
           )}
-          value={value}
+          value={showCodes ? shownCodes : value}
           aria-invalid={invalid}
-          readOnly={!onChange}
+          readOnly={!onChange || showCodes}
           autoComplete="off"
           autoCapitalize="off"
           autoCorrect="off"
@@ -62,12 +76,29 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Pr
           <div className="ml-auto flex">
             <InputGroupButton
               size="icon-sm"
-              aria-label={visible ? 'Hide Plaintext' : 'Show Plaintext'}
-              onClick={() => setVisible(!visible)}
+              variant={showCodes ? 'secondary' : 'ghost'}
+              aria-label="ASCII codes"
+              title="ASCII codes"
+              aria-pressed={showCodes}
+              onClick={() => {
+                setShowCodes(!showCodes);
+                setCodesMasked(false);
+              }}
             >
-              {visible ? <EyeOff /> : <Eye />}
+              <Binary />
             </InputGroupButton>
-            <CopyButton value={value} label="Plaintext" onCopy={onCopy} />
+            <InputGroupButton
+              size="icon-sm"
+              aria-label={revealed ? 'Hide Plaintext' : 'Show Plaintext'}
+              onClick={() => (showCodes ? setCodesMasked(!codesMasked) : setVisible(!visible))}
+            >
+              {revealed ? <EyeOff /> : <Eye />}
+            </InputGroupButton>
+            <CopyButton
+              value={showCodes ? codes : value}
+              label={showCodes ? 'ASCII codes' : 'Plaintext'}
+              onCopy={onCopy}
+            />
           </div>
         </InputGroupAddon>
       </InputGroup>

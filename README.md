@@ -6,6 +6,8 @@ Cifrario Text turns a text into two lists of digits, a Cipher and a Key, using a
 
 Everything runs in your browser. Your Plaintext, Cipher and Key are never sent or saved.
 
+![The Encrypt tab with a Cipher and Key](docs/screenshot.png)
+
 ## How it works
 
 ### Encrypt by hand

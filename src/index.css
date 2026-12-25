@@ -15,6 +15,15 @@
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Shades every other row of digits, scrolling with them. */
+@utility row-stripes {
+  @media screen {
+    --stripe: color-mix(in srgb, var(--foreground) 3.5%, transparent);
+    background-image: repeating-linear-gradient(to bottom, var(--stripe) 0 1lh, transparent 1lh 2lh);
+    background-attachment: local;
+  }
+}
+
 @theme {
   --breakpoint-desktop: 53.75rem;
 }
@@ -232,6 +241,35 @@
   }
   [data-slot='input-group'].zigzag-top::before {
     bottom: auto;
+  }
+}
+
+/* Thin scrollbars with a thumb that stays at least 3:1 against every surface. */
+@media screen {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    min-height: 40px;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: var(--muted-foreground) content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--foreground);
+  }
+  /* Firefox. Chromium would drop the styles above if it saw these properties. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--muted-foreground) transparent;
+    }
   }
 }
 

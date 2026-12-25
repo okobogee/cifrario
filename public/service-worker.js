@@ -14,19 +14,22 @@ self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(files)));
 });
 
-async function fetchAndCache(request) {
+async function fetchAndCache(event) {
+  const { request } = event;
   const cache = await caches.open(cacheName);
-  try {
-    const response = await fetch(request);
-    if (response.ok) cache.put(request, response.clone());
+  const network = fetch(request).then(async (response) => {
+    if (response.ok) await cache.put(request, response.clone());
     return response;
-  } catch (failure) {
-    const cached = await cache.match(request, { ignoreSearch: true });
-    if (cached) return cached;
-    throw failure;
-  }
+  });
+  // Lets a slow download finish updating the cache after the cached copy was used.
+  event.waitUntil(network.catch(() => {}));
+
+  const cached = await cache.match(request, { ignoreSearch: true });
+  if (!cached) return network;
+  const timeout = new Promise((resolve) => setTimeout(() => resolve(cached), 3000));
+  return Promise.race([network.catch(() => cached), timeout]);
 }
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method === 'GET') event.respondWith(fetchAndCache(event.request));
+  if (event.request.method === 'GET') event.respondWith(fetchAndCache(event));
 });
