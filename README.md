@@ -87,13 +87,14 @@ Built with React, TypeScript, Vite and Tailwind, using stock shadcn components o
 Attach the built file and its checksum to each GitHub release:
 
     npm run build
-    cp dist/index.html cifrario-text.html
-    sha256sum cifrario-text.html > cifrario-text.html.sha256
+    file="cifrario-text-$(node -p "require('./package.json').version").html"
+    cp dist/index.html "$file"
+    sha256sum "$file" > "$file.sha256"
 
 To verify a download, put both files in one folder and run:
 
-    sha256sum -c cifrario-text.html.sha256
+    sha256sum -c cifrario-text-*.html.sha256
 
 ## License
 
-MIT
+[Apache 2.0](LICENSE). If you share the app or a modified version, keep the [NOTICE](NOTICE).

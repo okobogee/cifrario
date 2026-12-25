@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import { licenseNotice } from './license-notice';
 import { version } from './package.json';
 
 // Embedded so the downloaded single-file copy keeps its tab icon.
@@ -36,7 +37,7 @@ const contentSecurityPolicy: Plugin = {
 };
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), inlineFavicon, viteSingleFile(), contentSecurityPolicy],
+  plugins: [react(), tailwindcss(), inlineFavicon, viteSingleFile(), contentSecurityPolicy, licenseNotice()],
   define: { __APP_VERSION__: JSON.stringify(version) },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 });
