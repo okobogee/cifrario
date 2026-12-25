@@ -8,3 +8,7 @@ test('turns smart punctuation into ASCII', () => {
 test('leaves other characters alone', () => {
   expect(replaceSmartPunctuation('café 👍 \'plain\' - "text"')).toBe('café 👍 \'plain\' - "text"');
 });
+
+test('turns special spaces into plain ones', () => {
+  expect(replaceSmartPunctuation('a\u00a0b\u2009c')).toBe('a b c');
+});

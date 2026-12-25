@@ -1,8 +1,9 @@
 import { Eye, EyeOff } from 'lucide-react';
-import { useId, useState, type ReactNode } from 'react';
+import { useCallback, useId, useState, type ReactNode } from 'react';
 import { CopyButton } from '@/components/copy-button';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '@/components/ui/input-group';
+import { usePageHidden } from '@/hooks/use-page-hidden';
 import { replaceSmartPunctuation } from '@/lib/pad/replace-smart-punctuation';
 import { cn } from '@/lib/utils';
 
@@ -10,13 +11,15 @@ type Props = {
   value: string;
   invalid?: boolean;
   onChange?: (value: string) => void;
+  onCopy?: () => void;
   actions?: ReactNode;
 };
 
-export function PlaintextField({ value, invalid, onChange, actions }: Props) {
+export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Props) {
   const [visible, setVisible] = useState(false);
   const [replacedValue, setReplacedValue] = useState('');
   const id = useId();
+  usePageHidden(useCallback(() => setVisible(false), []));
 
   function changeValue(field: HTMLTextAreaElement) {
     const typed = field.value;
@@ -36,7 +39,7 @@ export function PlaintextField({ value, invalid, onChange, actions }: Props) {
       <div className="-mb-1 flex h-6 items-center">
         <FieldLabel htmlFor={id}>Plaintext</FieldLabel>
       </div>
-      <InputGroup className="min-[860px]:min-h-[188px]">
+      <InputGroup className="desktop:min-h-[188px]">
         <InputGroupTextarea
           id={id}
           className={cn('min-h-28 font-mono break-all', !visible && '[-webkit-text-security:disc]')}
@@ -48,6 +51,7 @@ export function PlaintextField({ value, invalid, onChange, actions }: Props) {
           autoCorrect="off"
           spellCheck={false}
           onChange={(event) => changeValue(event.target)}
+          onCopy={onCopy}
         />
         <InputGroupAddon align="block-end">
           {actions}
@@ -59,13 +63,13 @@ export function PlaintextField({ value, invalid, onChange, actions }: Props) {
             >
               {visible ? <EyeOff /> : <Eye />}
             </InputGroupButton>
-            <CopyButton value={value} label="Plaintext" />
+            <CopyButton value={value} label="Plaintext" onCopy={onCopy} />
           </div>
         </InputGroupAddon>
       </InputGroup>
       {value && value === replacedValue && (
         <FieldDescription role="status">
-          Curly quotes, long dashes and ellipses were changed to plain ones.
+          Curly quotes, long dashes, ellipses and special spaces were changed to plain ones.
         </FieldDescription>
       )}
     </Field>

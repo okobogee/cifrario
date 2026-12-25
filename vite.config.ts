@@ -29,7 +29,7 @@ const contentSecurityPolicy: Plugin = {
     const hashes = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(
       ([, script]) => `'sha256-${createHash('sha256').update(script).digest('base64')}'`,
     );
-    const policy = `default-src 'self'; script-src ${hashes.join(' ')}; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; worker-src 'self'`;
+    const policy = `default-src 'self'; script-src ${hashes.join(' ')}; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
     page.source = html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="${policy}">`);
   },
 };

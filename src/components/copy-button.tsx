@@ -3,15 +3,20 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useCopyFeedback } from '@/hooks/use-copy-feedback';
 
-export function CopyButton({ value, label }: { value: string; label: string }) {
+type Props = { value: string; label: string; disabled?: boolean; onCopy?: () => void };
+
+export function CopyButton({ value, label, disabled, onCopy }: Props) {
   const { copied, failed, copy, dismiss } = useCopyFeedback();
   return (
     <Popover open={failed} onOpenChange={(open) => !open && dismiss()}>
       <PopoverTrigger
         render={<Button variant="ghost" size="icon-sm" />}
         aria-label={`Copy ${label}`}
-        disabled={!value}
-        onClick={() => copy(value)}
+        disabled={disabled || !value}
+        onClick={() => {
+          copy(value);
+          onCopy?.();
+        }}
       >
         {copied ? <Check /> : <Copy />}
         <span className="sr-only" role="status">

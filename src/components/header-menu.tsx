@@ -1,4 +1,4 @@
-import { CircleQuestionMark, Download, Heart, Menu } from 'lucide-react';
+import { CircleQuestionMark, Download, HandHeart, Menu } from 'lucide-react';
 import type { Ref } from 'react';
 import { GithubIcon } from '@/components/github-icon';
 import { Button } from '@/components/ui/button';
@@ -43,7 +43,7 @@ export function HeaderMenu({ buttonRef, onOpenGuide, onOpenDonate }: Props) {
           <GithubIcon /> GitHub
         </DropdownMenuItem>
         <DropdownMenuItem className={itemClass} onClick={onOpenDonate}>
-          <Heart /> Donate
+          <HandHeart /> Donate
         </DropdownMenuItem>
         <DropdownMenuItem className={itemClass} onClick={toggleTheme}>
           <Icon /> {label}

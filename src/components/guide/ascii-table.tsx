@@ -3,8 +3,8 @@ import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 const names: Record<number, string> = { 9: 'tab', 10: 'enter', 32: 'space' };
 const codes = [9, 10, ...Array.from({ length: 95 }, (_, index) => index + 32)];
 const layouts = [
-  { columnCount: 3, className: 'grid grid-cols-3 min-[640px]:hidden print:hidden' },
-  { columnCount: 6, className: 'hidden grid-cols-6 min-[640px]:grid print:grid' },
+  { columnCount: 3, className: 'grid grid-cols-3 desktop:hidden print:hidden' },
+  { columnCount: 6, className: 'hidden grid-cols-6 desktop:grid print:grid' },
 ];
 
 function splitIntoColumns(columnCount: number) {

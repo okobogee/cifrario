@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useUnloadWarning } from '@/hooks/use-unload-warning';
 import { decryptDigits } from '@/lib/pad/combine-digits';
+import { describeChecksumCheck } from '@/lib/pad/describe-checksum-check';
 import { convertDigitsToPassword } from '@/lib/pad/convert-digits-to-password';
 import { fieldNames, validateDecryptInputs, type DecryptError, type Inputs } from '@/lib/pad/validate-decrypt-inputs';
 
@@ -11,6 +12,8 @@ export function useDecryption() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<DecryptError>();
   useUnloadWarning(!!password);
+  // Inputs cannot change without clearing the Plaintext, so this always describes the current result.
+  const checkNote = describeChecksumCheck(inputs.cipherChecksum.trim(), inputs.keyChecksum.trim());
 
   function changeInput(name: keyof Inputs, value: string) {
     setInputs({ ...inputs, [name]: value });
@@ -41,5 +44,5 @@ export function useDecryption() {
     setError(undefined);
   }
 
-  return { inputs, changeInput, password, error, decrypt, clear };
+  return { inputs, changeInput, password, checkNote, error, decrypt, clear };
 }

@@ -1,4 +1,4 @@
-import { CircleQuestionMark, Download, Heart } from 'lucide-react';
+import { CircleQuestionMark, Download, HandHeart } from 'lucide-react';
 import { GithubIcon } from '@/components/github-icon';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -36,7 +36,7 @@ export function HeaderButtons({ onOpenGuide, onOpenDonate }: Props) {
         <GithubIcon />
       </a>
       <Button variant="ghost" size="icon" aria-label="Donate" title="Donate" onClick={onOpenDonate}>
-        <Heart />
+        <HandHeart />
       </Button>
       <ModeToggle />
     </>

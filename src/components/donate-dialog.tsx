@@ -11,7 +11,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from '@/components/ui/drawer';
-import { useMediaQuery } from '@/hooks/use-media-query';
+import { useIsDesktop } from '@/hooks/use-is-desktop';
 
 const title = 'Support Cifrario Text';
 const description =
@@ -24,7 +24,7 @@ type Props = {
 };
 
 export function DonateDialog({ open, onOpenChange, finalFocus }: Props) {
-  const isDesktop = useMediaQuery('(min-width: 860px)');
+  const isDesktop = useIsDesktop();
 
   if (isDesktop) {
     return (

@@ -1,12 +1,95 @@
 # Cifrario Text
 
+Encrypt your text, even by hand.
+
+Cifrario Text turns a text into two lists of digits, a Cipher and a Key, using a [one-time pad](https://en.wikipedia.org/wiki/One-time_pad). You need both to get the Plaintext back, so it suits passwords and recovery codes: store the two apart. The method is simple enough to do with pen and paper.
+
+Everything runs in your browser. Your Plaintext, Cipher and Key are never sent or saved.
+
+## How it works
+
+### Encrypting
+
+1. Write each character of the Plaintext as its 3-digit ASCII code: `H` is `072`.
+2. Get one random digit (0–9) for each of those digits. This is the Key.
+3. Subtract the Key from the Plaintext digit by digit, adding 10 when the result is below zero. This is the Cipher.
+
+Example with the Plaintext `Hi!`:
+
+|           | `H` | `i` | `!` |
+| --------- | --- | --- | --- |
+| Plaintext | 072 | 105 | 033 |
+| Key       | 105 | 936 | 482 |
+| Cipher    | 977 | 279 | 651 |
+
+The first digit of `i` is 1 − 9, which is below zero, so work out 11 − 9 = 2.
+
+The app takes the Key digits from the browser's secure random generator (`crypto.getRandomValues`). It accepts printable ASCII, tabs and line breaks, and turns curly quotes, long dashes, ellipses and special spaces into their ASCII forms.
+
+### Decrypting
+
+1. Add the Cipher and the Key digit by digit, and keep only the last digit of each sum: 2 + 9 = 11, so keep 1.
+2. Split the result into groups of 3 and look up each group in the table below.
+
+In the example, `977 279 651` plus `105 936 482` gives `072 105 033`, which reads `Hi!`.
+
+### Checksums
+
+The Cipher and the Key each have a checksum: add up their 3-digit groups and keep the last three digits. For the Cipher above, 977 + 279 + 651 = 1907, so the checksum is `907`. The Key's is `523`.
+
+Checksums are optional when decrypting. They catch any single wrong digit, but not swapped groups.
+
+### Character codes
+
+This is the table under How it works in the app. It is the standard ASCII table, so you can find it anywhere on the internet.
+
+![ASCII codes and their characters](docs/ascii-table.png)
+
+## Using it offline
+
+- **Single file:** the Download button saves the whole app as one HTML file. Open it in a browser; it needs no connection.
+- **Home screen:** a hosted copy can be added to a phone's home screen. After the first visit it also works offline.
+
+To host it, upload the whole `dist` folder. The offline home screen app needs HTTPS.
+
+## Keeping it safe
+
+- Use each Key only once, and never make up its digits yourself.
+- Store the Cipher and the Key apart.
+- The length of the Cipher shows how long the Plaintext is.
+- After encrypting by hand, destroy your working notes.
+- After pasting, copy something else to replace the clipboard. Clipboard history may still keep it.
+
+## Development
+
+Needs Node 22.12 or later in the 22 line, 24, or 26 and later.
+
     npm install
     npm run dev
     npm test
+    npm run lint
+    npm run format
     npm run build
+    npm run preview
 
-Built with stock shadcn components on Base UI, preset bdKQpI5w. Add more with `npx shadcn@latest add <name>` and leave `src/components/ui` unedited.
+Built with React, TypeScript, Vite and Tailwind, using stock shadcn components on Base UI, preset bdKQpI5w. Add more with `npx shadcn@latest add <name>` and leave `src/components/ui` unedited.
 
     src/components   screens and composed components
     src/hooks        React state
     src/lib          pad, randomness, generator and theme logic
+
+## Releases
+
+Attach the built file and its checksum to each GitHub release:
+
+    npm run build
+    cp dist/index.html cifrario-text.html
+    sha256sum cifrario-text.html > cifrario-text.html.sha256
+
+To verify a download, put both files in one folder and run:
+
+    sha256sum -c cifrario-text.html.sha256
+
+## License
+
+MIT

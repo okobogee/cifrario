@@ -21,14 +21,14 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer';
 import { InputGroupButton } from '@/components/ui/input-group';
-import { useMediaQuery } from '@/hooks/use-media-query';
+import { useIsDesktop } from '@/hooks/use-is-desktop';
 
 const title = 'Generator Settings';
 const trigger = <InputGroupButton size="icon-sm" aria-label={title} />;
 
 export function GeneratorSettings(props: GeneratorFieldsProps) {
   const [open, setOpen] = useState(false);
-  const isDesktop = useMediaQuery('(min-width: 860px)');
+  const isDesktop = useIsDesktop();
 
   if (isDesktop) {
     return (

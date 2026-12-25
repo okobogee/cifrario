@@ -2,7 +2,7 @@ import { useRef, type RefObject } from 'react';
 import { GuideContent } from '@/components/guide/guide-content';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 
-const columnClass = 'mx-auto w-full max-w-[440px] min-[860px]:max-w-[1024px] print:max-w-none';
+const columnClass = 'mx-auto w-full max-w-[440px] desktop:max-w-[1024px] print:max-w-none';
 const gutterClass = '[scrollbar-gutter:stable_both-edges] print:overflow-visible print:[scrollbar-gutter:auto]';
 
 type Props = {
@@ -22,7 +22,7 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
         finalFocus={finalFocus}
       >
         <div className="shrink-0 border-b print:border-b-0">
-          <SheetHeader className={`${columnClass} px-5 py-4.5 min-[860px]:px-8 print:px-0`}>
+          <SheetHeader className={`${columnClass} px-5 py-4.5 desktop:px-8 print:px-0`}>
             <SheetTitle className="text-xl font-semibold">
               <span className="hidden print:inline">Cifrario Text · </span>How it works
             </SheetTitle>
@@ -33,9 +33,9 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
           tabIndex={-1}
           className={`min-h-0 flex-1 overflow-y-auto outline-none print:p-px ${gutterClass}`}
         >
-          <div className={`${columnClass} flex flex-col gap-6 px-5 py-6 min-[860px]:px-8 print:px-0`}>
+          <div className={`${columnClass} flex flex-col gap-6 px-5 py-6 desktop:px-8 print:px-0`}>
             <SheetDescription>
-              Cifrario Text encrypts your text with a{' '}
+              Cifrario Text uses a{' '}
               <a
                 href="https://en.wikipedia.org/wiki/One-time_pad"
                 target="_blank"
@@ -43,10 +43,9 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
                 className="underline underline-offset-4 hover:text-foreground"
               >
                 one-time pad
-              </a>
-              . Each character becomes three digits, and a random Key turns them into the Cipher using modulo 10
-              arithmetic: digits wrap around between 9 and 0. You need both the Cipher and the Key to get your text
-              back. Pen and paper is enough.
+              </a>{' '}
+              to split your text into a Cipher and a Key. It’s ideal for passwords and recovery codes: store the two
+              apart, since you need both to get the text back. You can do it all with pen and paper.
             </SheetDescription>
             <GuideContent />
           </div>

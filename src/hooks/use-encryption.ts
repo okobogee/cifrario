@@ -6,13 +6,14 @@ import { generateRandomDigits } from '@/lib/random/generate-random-digits';
 
 export function useEncryption() {
   const [password, setPassword] = useState('');
-  const [result, setResult] = useState<{ cipher: string; key: string }>();
+  const [worthKeeping, setWorthKeeping] = useState(false);
+  const [result, setResult] = useState<{ password: string; cipher: string; key: string }>();
   const [error, setError] = useState('');
-  useUnloadWarning(!!result);
+  useUnloadWarning(!!password || !!result);
 
-  function changePassword(value: string) {
+  function replacePassword(value: string, keep: boolean) {
     setPassword(value);
-    setResult(undefined);
+    setWorthKeeping(keep);
     setError('');
   }
 
@@ -20,14 +21,28 @@ export function useEncryption() {
     try {
       const digits = convertPasswordToDigits(password);
       const key = generateRandomDigits(digits.length);
-      setResult({ cipher: encryptDigits(digits, key), key });
+      setResult({ password, cipher: encryptDigits(digits, key), key });
       setError('');
     } catch (failure) {
       setError((failure as Error).message);
     }
   }
 
-  const clear = () => changePassword('');
+  function clear() {
+    replacePassword('', false);
+    setResult(undefined);
+  }
 
-  return { password, changePassword, result, error, encrypt, clear };
+  return {
+    password,
+    result,
+    error,
+    encrypt,
+    clear,
+    outdated: !!result && result.password !== password,
+    typedOrCopied: !!password && worthKeeping,
+    typePassword: (value: string) => replacePassword(value, true),
+    useGeneratedPassword: (value: string) => replacePassword(value, false),
+    markCopied: () => setWorthKeeping(true),
+  };
 }

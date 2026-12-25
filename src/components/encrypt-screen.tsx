@@ -19,8 +19,9 @@ const resultsHelp =
   'Your Plaintext is split into a Cipher and a Key. You need both to get the Plaintext back, so store them in different places. Either one alone reveals only the length of the Plaintext.\n\nEach checksum is the last three digits of the sum of the 3‑digit groups in the Cipher or Key. Use it to check that you copied the digits correctly.';
 
 export function EncryptScreen() {
-  const { password, changePassword, result, error, encrypt, clear } = useEncryption();
-  const generator = usePasswordGenerator(changePassword);
+  const encryption = useEncryption();
+  const { password, result, outdated, error, encrypt, clear } = encryption;
+  const generator = usePasswordGenerator(encryption.useGeneratedPassword);
   const { confirmIf, confirmation, open, setOpen } = useConfirmation();
   const [clearCount, setClearCount] = useState(0);
   const hasResult = !!result;
@@ -35,17 +36,20 @@ export function EncryptScreen() {
     });
 
   const requestGenerate = () =>
-    confirmIf(hasResult, {
+    confirmIf(hasResult || encryption.typedOrCopied, {
       title: 'Replace the Plaintext?',
-      description: 'Your Plaintext, Cipher and Key will be removed.',
+      description: hasResult ? 'Your Plaintext, Cipher and Key will be removed.' : 'Your Plaintext will be removed.',
       action: 'Replace',
-      onConfirm: generator.generate,
+      onConfirm: () => {
+        clear();
+        generator.generate();
+      },
     });
 
   const requestClear = () =>
-    confirmIf(hasResult, {
+    confirmIf(hasResult || !!password, {
       title: 'Clear everything?',
-      description: 'Your Plaintext, Cipher and Key will be removed.',
+      description: hasResult ? 'Your Plaintext, Cipher and Key will be removed.' : 'Your Plaintext will be removed.',
       action: 'Clear',
       onConfirm: () => {
         clear();
@@ -54,13 +58,14 @@ export function EncryptScreen() {
     });
 
   return (
-    <div className="grid items-start gap-8 min-[860px]:grid-cols-[400px_1fr] min-[860px]:gap-12">
+    <div className="grid items-start gap-8 desktop:grid-cols-2">
       <FieldGroup className="gap-3">
         <PlaintextField
           key={clearCount}
           value={password}
           invalid={!!error}
-          onChange={changePassword}
+          onChange={encryption.typePassword}
+          onCopy={encryption.markCopied}
           actions={
             <>
               <InputGroupButton
@@ -88,14 +93,19 @@ export function EncryptScreen() {
       </FieldGroup>
       {result ? (
         <section ref={resultsRef} className="grid gap-3">
-          <SectionHeading title="Results">
+          <SectionHeading title="Cipher and Key">
             <InfoButton label="results" text={resultsHelp} />
+            <p role="status" className="ml-auto text-xs text-muted-foreground">
+              {outdated ? 'Plaintext changed' : ''}
+            </p>
           </SectionHeading>
-          <ResultCard title="Cipher" digits={result.cipher} />
-          <ResultCard title="Key" digits={result.key} />
+          <div className="grid gap-5">
+            <ResultCard title="Cipher" digits={result.cipher} outdated={outdated} />
+            <ResultCard title="Key" digits={result.key} outdated={outdated} />
+          </div>
         </section>
       ) : (
-        <EmptyPanel title="Results" text="Your Cipher and Key will appear here." />
+        <EmptyPanel title="Cipher and Key" text="Your Cipher and Key will appear here." />
       )}
       <ConfirmDialog confirmation={confirmation} open={open} onOpenChange={setOpen} />
     </div>

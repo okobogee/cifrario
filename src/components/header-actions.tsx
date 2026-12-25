@@ -3,17 +3,17 @@ import { DonateDialog } from '@/components/donate-dialog';
 import { GuideSheet } from '@/components/guide/guide-sheet';
 import { HeaderButtons } from '@/components/header-buttons';
 import { HeaderMenu } from '@/components/header-menu';
-import { useMediaQuery } from '@/hooks/use-media-query';
+import { useIsDesktop } from '@/hooks/use-is-desktop';
 
 export function HeaderActions() {
   const [guideOpen, setGuideOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
-  const isDesktop = useMediaQuery('(min-width: 860px)');
+  const isDesktop = useIsDesktop();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const openGuide = () => setGuideOpen(true);
   const openDonate = () => setDonateOpen(true);
   return (
-    <div className="col-start-2 row-start-1 flex gap-1 justify-self-end min-[860px]:col-start-3 min-[860px]:row-span-2 min-[860px]:row-start-1 print:hidden">
+    <div className="col-start-2 row-start-1 flex gap-1 justify-self-end desktop:col-start-3 desktop:row-span-2 desktop:row-start-1 print:hidden">
       {isDesktop ? (
         <HeaderButtons onOpenGuide={openGuide} onOpenDonate={openDonate} />
       ) : (
