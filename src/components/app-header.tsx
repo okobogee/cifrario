@@ -10,7 +10,7 @@ export function AppHeader() {
       </p>
       <nav
         aria-label="Mode"
-        className="col-span-2 col-start-1 row-start-3 mt-4 desktop:col-span-1 desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:mt-0 print:hidden"
+        className="col-span-2 col-start-1 row-start-3 mt-6 desktop:col-span-1 desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:mt-0 print:hidden"
       >
         <TabsList variant="line" className="w-full desktop:w-60">
           <TabsTrigger value="encrypt">Encrypt</TabsTrigger>

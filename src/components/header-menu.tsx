@@ -23,7 +23,10 @@ export function HeaderMenu({ buttonRef, onOpenGuide, onOpenDonate }: Props) {
   const { label, Icon, toggleTheme } = useThemeSwitch();
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger ref={buttonRef} render={<Button variant="ghost" size="icon" aria-label="Menu" />}>
+      <DropdownMenuTrigger
+        ref={buttonRef}
+        render={<Button variant="ghost" size="icon" className="-my-1 -mr-1 size-11" aria-label="Menu" />}
+      >
         <Menu />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto">

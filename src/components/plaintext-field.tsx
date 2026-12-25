@@ -35,7 +35,8 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Pr
   }
 
   return (
-    <Field data-invalid={invalid}>
+    // Only the border turns red: the label stays readable.
+    <Field data-invalid={invalid} className="data-[invalid=true]:text-foreground">
       <div className="-mb-1 flex h-6 items-center">
         <FieldLabel htmlFor={id}>Plaintext</FieldLabel>
       </div>

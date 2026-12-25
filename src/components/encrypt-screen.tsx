@@ -1,13 +1,13 @@
-import { RefreshCw, Trash2 } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { EmptyPanel } from '@/components/empty-panel';
 import { GeneratorSettings } from '@/components/generator-settings';
+import { FormActions } from '@/components/form-actions';
 import { InfoButton } from '@/components/info-button';
 import { PlaintextField } from '@/components/plaintext-field';
 import { ResultCard } from '@/components/result-card';
 import { SectionHeading } from '@/components/section-heading';
-import { Button } from '@/components/ui/button';
 import { FieldError, FieldGroup } from '@/components/ui/field';
 import { InputGroupButton } from '@/components/ui/input-group';
 import { useConfirmation } from '@/hooks/use-confirmation';
@@ -81,15 +81,9 @@ export function EncryptScreen() {
             </>
           }
         />
-        <div className="flex gap-2">
-          <Button size="lg" className="flex-1" onClick={requestEncrypt}>
-            Encrypt
-          </Button>
-          <Button size="icon-lg" variant="outline" aria-label="Clear" onClick={requestClear}>
-            <Trash2 />
-          </Button>
-        </div>
-        <FieldError>{error || generator.error}</FieldError>
+        <FormActions submitLabel="Encrypt" onSubmit={requestEncrypt} onClear={requestClear}>
+          <FieldError className="desktop:flex-1">{error || generator.error}</FieldError>
+        </FormActions>
       </FieldGroup>
       {result ? (
         <section ref={resultsRef} className="grid gap-3">

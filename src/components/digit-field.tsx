@@ -12,16 +12,26 @@ type Props = {
 };
 
 export function DigitField({ name, title, digits, checksum, invalid, onDigitsChange, onChecksumChange }: Props) {
+  const digitCount = digits.replace(/\D/g, '').length;
+
   return (
-    <Field data-invalid={invalid}>
+    // Only the borders turn red: the typed digits stay readable.
+    <Field data-invalid={invalid} className="data-[invalid=true]:text-foreground">
       <InputGroup>
-        <InputGroupAddon align="block-start" className="px-3.75 pt-3.75 pb-6.5">
-          <FieldLabel
-            htmlFor={name}
-            className="w-full leading-5 text-foreground group-data-[invalid=true]/field:text-destructive"
-          >
+        {/* Replaces the addon's own click handler, which would focus the checksum input. */}
+        <InputGroupAddon
+          align="block-start"
+          className="px-3.75 pt-3.75 pb-6.5"
+          onClick={(event) => event.currentTarget.parentElement?.querySelector('textarea')?.focus()}
+        >
+          <FieldLabel htmlFor={name} className="flex-1 leading-5 text-foreground">
             {title}
           </FieldLabel>
+          {invalid && digitCount > 0 && (
+            <span className="text-xs font-normal whitespace-nowrap">
+              {digitCount} {digitCount === 1 ? 'digit' : 'digits'}
+            </span>
+          )}
         </InputGroupAddon>
         <InputGroupTextarea
           id={name}
@@ -43,7 +53,7 @@ export function DigitField({ name, title, digits, checksum, invalid, onDigitsCha
             id={`${name}Checksum`}
             aria-label={`${title} checksum`}
             aria-describedby="checksumNote"
-            className="relative top-px h-6 w-[3ch] flex-none rounded-none border-b border-input px-0 font-mono font-normal text-foreground focus-visible:border-ring"
+            className="relative top-px h-6 w-[3ch] flex-none rounded-none border-b border-muted-foreground/50 px-0 font-mono font-normal text-foreground focus-visible:border-ring"
             inputMode="numeric"
             autoComplete="off"
             value={checksum}

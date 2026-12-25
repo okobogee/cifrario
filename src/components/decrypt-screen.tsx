@@ -1,10 +1,9 @@
-import { Trash2 } from 'lucide-react';
 import { DigitField } from '@/components/digit-field';
 import { EmptyPanel } from '@/components/empty-panel';
+import { FormActions } from '@/components/form-actions';
 import { InfoButton } from '@/components/info-button';
 import { PlaintextField } from '@/components/plaintext-field';
 import { SectionHeading } from '@/components/section-heading';
-import { Button } from '@/components/ui/button';
 import { FieldDescription, FieldError, FieldGroup } from '@/components/ui/field';
 import { useDecryption } from '@/hooks/use-decryption';
 import { useScrollIntoView } from '@/hooks/use-scroll-into-view';
@@ -45,17 +44,11 @@ export function DecryptScreen() {
             />
           ))}
         </div>
-        <div className="flex gap-2">
-          <Button size="lg" className="flex-1" onClick={decrypt}>
-            Decrypt
-          </Button>
-          <Button size="icon-lg" variant="outline" aria-label="Clear" onClick={clear}>
-            <Trash2 />
-          </Button>
-        </div>
-        <FieldError ref={errorRef} className="scroll-mb-6">
-          {error?.message}
-        </FieldError>
+        <FormActions submitLabel="Decrypt" onSubmit={decrypt} onClear={clear}>
+          <FieldError ref={errorRef} className="scroll-mb-6 desktop:flex-1">
+            {error?.message}
+          </FieldError>
+        </FormActions>
       </FieldGroup>
       {password ? (
         <div ref={resultRef} className="grid gap-2">
