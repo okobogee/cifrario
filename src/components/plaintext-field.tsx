@@ -40,10 +40,13 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Pr
       <div className="-mb-1 flex h-6 items-center">
         <FieldLabel htmlFor={id}>Plaintext</FieldLabel>
       </div>
-      <InputGroup className="desktop:min-h-[188px]">
+      <InputGroup className="overflow-hidden desktop:min-h-[188px]">
         <InputGroupTextarea
           id={id}
-          className={cn('min-h-28 font-mono break-all', !visible && '[-webkit-text-security:disc]')}
+          className={cn(
+            'max-h-[calc(10lh+1rem)] min-h-28 font-mono break-all print:max-h-none [&::-webkit-scrollbar-track]:mt-4',
+            !visible && '[-webkit-text-security:disc]',
+          )}
           value={value}
           aria-invalid={invalid}
           readOnly={!onChange}

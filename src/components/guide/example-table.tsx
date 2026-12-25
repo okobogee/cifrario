@@ -6,9 +6,13 @@ export function ExampleTable({ rows }: { rows: [string, string[]][] }) {
       <TableBody>
         {rows.map(([label, values]) => (
           <TableRow key={label}>
-            <TableHead scope="row" className="h-auto px-0 font-sans text-muted-foreground">
-              {label}
-            </TableHead>
+            {label ? (
+              <TableHead scope="row" className="h-auto px-0 font-sans text-muted-foreground">
+                {label}
+              </TableHead>
+            ) : (
+              <TableCell />
+            )}
             {values.map((value, index) => (
               <TableCell key={index} className="px-1 py-2 text-right">
                 {value}

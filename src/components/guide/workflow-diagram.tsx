@@ -44,8 +44,16 @@ export function WorkflowDiagram() {
       </Pair>
       <Step label="Subtract a random Key" />
       <div className="flex flex-wrap justify-center gap-1.5 text-center desktop:flex-col print:flex-col">
-        <Value label="Cipher" value={formatDigits(cipher)} className="border bg-muted" />
-        <Value label="Key" value={formatDigits(key)} className="border bg-muted" />
+        <Value
+          label="Cipher"
+          value={formatDigits(cipher)}
+          className="border bg-muted [&>div:first-child]:text-foreground/70"
+        />
+        <Value
+          label="Key"
+          value={formatDigits(key)}
+          className="border bg-muted [&>div:first-child]:text-foreground/70"
+        />
         <span className="w-full text-xs text-muted-foreground">Store them apart</span>
       </div>
       <Step label="Add them to decrypt" />

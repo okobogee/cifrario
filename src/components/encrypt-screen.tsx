@@ -13,7 +13,9 @@ import { InputGroupButton } from '@/components/ui/input-group';
 import { useConfirmation } from '@/hooks/use-confirmation';
 import { useEncryption } from '@/hooks/use-encryption';
 import { usePasswordGenerator } from '@/hooks/use-password-generator';
+import { useIsPageHidden } from '@/hooks/use-is-page-hidden';
 import { useScrollIntoView } from '@/hooks/use-scroll-into-view';
+import { submitOnShortcut } from '@/lib/submit-on-shortcut';
 
 const resultsHelp =
   'Your Plaintext is split into a Cipher and a Key. You need both to get the Plaintext back, so store them in different places. Either one alone reveals only the length of the Plaintext.\n\nEach checksum is the last three digits of the sum of the 3‑digit groups in the Cipher or Key. Use it to check that you copied the digits correctly.';
@@ -24,6 +26,7 @@ export function EncryptScreen() {
   const generator = usePasswordGenerator(encryption.useGeneratedPassword);
   const { confirmIf, confirmation, open, setOpen } = useConfirmation();
   const [clearCount, setClearCount] = useState(0);
+  const pageHidden = useIsPageHidden();
   const hasResult = !!result;
   const resultsRef = useScrollIntoView<HTMLElement>(result);
 
@@ -59,7 +62,7 @@ export function EncryptScreen() {
 
   return (
     <div className="grid items-start gap-8 desktop:grid-cols-2">
-      <FieldGroup className="gap-3">
+      <FieldGroup className="gap-3" onKeyDown={submitOnShortcut(requestEncrypt)}>
         <PlaintextField
           key={clearCount}
           value={password}
@@ -93,7 +96,7 @@ export function EncryptScreen() {
               {outdated ? 'Plaintext changed' : ''}
             </p>
           </SectionHeading>
-          <div className={`zigzag-pair grid gap-5 ${outdated ? 'opacity-50' : ''}`}>
+          <div className={`zigzag-pair grid gap-5 ${outdated ? 'opacity-50' : ''} ${pageHidden ? 'invisible' : ''}`}>
             <ResultCard className="zigzag-bottom" title="Cipher" digits={result.cipher} outdated={outdated} />
             <ResultCard className="zigzag-top" title="Key" digits={result.key} outdated={outdated} />
           </div>

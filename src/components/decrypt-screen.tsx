@@ -6,7 +6,9 @@ import { PlaintextField } from '@/components/plaintext-field';
 import { SectionHeading } from '@/components/section-heading';
 import { FieldDescription, FieldError, FieldGroup } from '@/components/ui/field';
 import { useDecryption } from '@/hooks/use-decryption';
+import { useIsPageHidden } from '@/hooks/use-is-page-hidden';
 import { useScrollIntoView } from '@/hooks/use-scroll-into-view';
+import { submitOnShortcut } from '@/lib/submit-on-shortcut';
 
 const fields = [
   { name: 'cipher', label: 'Cipher', edge: 'zigzag-bottom' },
@@ -18,19 +20,20 @@ const decryptingHelp =
 
 export function DecryptScreen() {
   const { inputs, changeInput, password, checkNote, error, decrypt, clear } = useDecryption();
+  const pageHidden = useIsPageHidden();
   const resultRef = useScrollIntoView(password);
   const errorRef = useScrollIntoView(error);
 
   return (
     <div className="grid items-start gap-8 desktop:grid-cols-2">
-      <FieldGroup className="gap-3">
+      <FieldGroup className="gap-3" onKeyDown={submitOnShortcut(decrypt)}>
         <SectionHeading title="Cipher and Key">
           <InfoButton label="decrypting" text={decryptingHelp} />
           <FieldDescription id="checksumNote" className="ml-auto self-end text-xs">
             Checksums are optional
           </FieldDescription>
         </SectionHeading>
-        <div className="zigzag-pair grid gap-5">
+        <div className={`zigzag-pair grid gap-5 ${pageHidden ? 'invisible' : ''}`}>
           {fields.map(({ name, label, edge }) => (
             <DigitField
               key={name}

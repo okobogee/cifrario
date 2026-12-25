@@ -6,7 +6,7 @@ import { splitIntoGroups } from '@/lib/pad/split-into-groups';
 export function DecryptExample() {
   return (
     <div className="grid content-start gap-2">
-      <h4 className="font-medium">Example: “{plaintext}”</h4>
+      <h3 className="font-medium">Example: “{plaintext}”</h3>
       <ExampleTable
         rows={[
           ['', [...plaintext]],
