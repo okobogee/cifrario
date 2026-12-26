@@ -23,7 +23,7 @@ export function validateDecryptInputs(inputs: Inputs): DecryptError | undefined 
   }
   if (cipher.length % 3) return fail('Digits come in groups of 3. Check for a missing or extra digit.');
   if (cipherChecksum && calculateChecksum(cipher) !== cipherChecksum)
-    return fail("The cipher doesn't match its checksum. Check both for typos.", ['cipher']);
+    return fail('The cipher does not match its checksum. Check both for typos.', ['cipher']);
   if (keyChecksum && calculateChecksum(key) !== keyChecksum)
-    return fail("The key doesn't match its checksum. Check both for typos.", ['key']);
+    return fail('The key does not match its checksum. Check both for typos.', ['key']);
 }

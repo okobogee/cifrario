@@ -49,8 +49,8 @@ test('typed text is protected from Generate, trash and reload', () => {
 });
 
 test.each([
-  ['', '', 'Unable to check the integrity of the key and cipher, as their checksums weren’t provided.'],
-  ['256', '', 'Unable to check the key’s integrity, as its checksum wasn’t provided.'],
+  ['', '', 'No checksums entered, so copying mistakes were not checked.'],
+  ['256', '', 'No key checksum entered, so copying mistakes in the key were not checked.'],
   ['256', '041', 'The key and cipher match their checksums.'],
 ])('says what was checked (%s %s)', (cipherChecksum, keyChecksum, note) => {
   render(<DecryptScreen />);
@@ -64,42 +64,42 @@ test.each([
 
 const openKeyOnly = () => {
   render(<EncryptScreen />);
-  fireEvent.click(button('Get key only'));
+  fireEvent.click(button('Generate key only'));
 };
 
 test('makes three key digits per character and replaces them without asking', () => {
   openKeyOnly();
   expect(reloadAsks()).toBe(false);
   type(screen.getByLabelText('Number of characters to encrypt'), '4');
-  fireEvent.click(button('Make key'));
+  fireEvent.click(button('Generate key'));
   expect(screen.getByText(/^\d{3}( \d{3}){3}$/)).toBeTruthy();
   expect(reloadAsks()).toBe(true);
-  fireEvent.click(button('Make key'));
+  fireEvent.click(button('Generate key'));
   expect(asks()).toBe(false);
 });
 
 test('closing loses the key without asking', async () => {
   openKeyOnly();
-  fireEvent.click(button('Make key'));
+  fireEvent.click(button('Generate key'));
   fireEvent.click(button('Close'));
   expect(asks()).toBe(false);
   await waitFor(() => expect(reloadAsks()).toBe(false));
-  fireEvent.click(button('Get key only'));
+  fireEvent.click(button('Generate key only'));
   expect(screen.queryByRole('button', { name: 'Copy key' })).toBeNull();
 });
 
 test.each(['', '0', '129', '2.5'])('refuses "%s" characters', (characters) => {
   openKeyOnly();
   type(screen.getByLabelText('Number of characters to encrypt'), characters);
-  fireEvent.click(button('Make key'));
+  fireEvent.click(button('Generate key'));
   expect(screen.getByText('Enter a number of characters from 1 to 128.')).toBeTruthy();
-  expect(screen.queryByText('Checksum')).toBeNull();
+  expect(screen.getByText('Your key will appear here.')).toBeTruthy();
 });
 
-test('the shortcut in Get key only does not also encrypt', () => {
+test('the shortcut in Generate key only does not also encrypt', () => {
   openKeyOnly();
   fireEvent.keyDown(screen.getByLabelText('Number of characters to encrypt'), { key: 'Enter', ctrlKey: true });
-  expect(screen.getByText('Checksum')).toBeTruthy();
+  expect(screen.queryByText('Your key will appear here.')).toBeNull();
   expect(screen.queryByText(/text to encrypt|Enter the text/)).toBeNull();
   expect(screen.queryByRole('button', { name: 'Copy cipher', hidden: true })).toBeNull();
 });

@@ -34,6 +34,7 @@ export function GeneratorFields({ options, onChange }: GeneratorFieldsProps) {
           <span className="font-mono">{options.length}</span>
         </div>
         <Slider
+          data-base-ui-swipe-ignore
           aria-labelledby="lengthLabel"
           min={5}
           max={128}

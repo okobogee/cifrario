@@ -13,7 +13,7 @@ Everything runs in your browser. Your text, key and cipher are never sent or sav
 ### Encrypt by hand
 
 1. Write each character of the text as its 3-digit ASCII code: `H` is `072`.
-2. Get one random digit (0–9) for each of those digits. This is the key. The Get key only button on the app's Encrypt tab can make them for you.
+2. Get one random digit (0–9) for each of those digits. This is the key. The Generate key only button on the app's Encrypt tab can make them for you.
 3. Subtract the key from the text digit by digit, adding 10 when the result is below zero. This is the cipher.
 
 Example with the text `Hi!`:

@@ -3,15 +3,7 @@ import { useState } from 'react';
 import { GeneratorFields, type GeneratorFieldsProps } from '@/components/generator-fields';
 import { IconTooltip } from '@/components/icon-tooltip';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import {
   Drawer,
   DrawerClose,
@@ -24,7 +16,7 @@ import {
 import { InputGroupButton } from '@/components/ui/input-group';
 import { useIsDesktop } from '@/hooks/use-is-desktop';
 
-const title = 'Generator Settings';
+const title = 'Generator settings';
 const trigger = <InputGroupButton size="icon-sm" aria-label={title} />;
 
 export function GeneratorSettings(props: GeneratorFieldsProps) {
@@ -44,9 +36,6 @@ export function GeneratorSettings(props: GeneratorFieldsProps) {
             <DialogTitle>{title}</DialogTitle>
           </DialogHeader>
           <GeneratorFields {...props} />
-          <DialogFooter>
-            <DialogClose render={<Button size="lg" />}>Done</DialogClose>
-          </DialogFooter>
         </DialogContent>
       </Dialog>
     );
@@ -67,7 +56,7 @@ export function GeneratorSettings(props: GeneratorFieldsProps) {
           <GeneratorFields {...props} />
         </div>
         <DrawerFooter className="pt-4">
-          <DrawerClose render={<Button size="lg" />}>Done</DrawerClose>
+          <DrawerClose render={<Button size="lg" />}>Close</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

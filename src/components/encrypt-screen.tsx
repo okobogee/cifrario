@@ -42,7 +42,7 @@ export function EncryptScreen() {
   const requestEncrypt = () =>
     confirmIf(hasResult, {
       title: 'Make a new key and cipher?',
-      description: "The new ones won't work with the current ones. If you saved either one, save both again.",
+      description: 'The new ones will not work with the current ones. If you saved either one, save both again.',
       action: 'Replace',
       onConfirm: encrypt,
     });
@@ -95,7 +95,9 @@ export function EncryptScreen() {
           }
         />
         <FormActions submitLabel="Encrypt" onSubmit={requestEncrypt} onClear={requestClear}>
-          <FieldError className="desktop:flex-1">{error || generator.error}</FieldError>
+          <div className={result ? 'contents' : 'min-h-5 desktop:contents'}>
+            <FieldError className="desktop:flex-1">{error || generator.error}</FieldError>
+          </div>
         </FormActions>
         {!result && <p className="text-center text-sm text-muted-foreground desktop:hidden">{introduction}</p>}
       </FieldGroup>

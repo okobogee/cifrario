@@ -1,4 +1,5 @@
 import type { SubmitEvent } from 'react';
+import { KeyPlaceholder } from '@/components/key-placeholder';
 import { ResultCard } from '@/components/result-card';
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
@@ -37,15 +38,17 @@ export function KeyForm({ generation }: { generation: ReturnType<typeof useKeyGe
               aria-invalid={!!error}
               onChange={(event) => changeCharacters(event.target.value)}
             />
-            <Button type="submit">Make key</Button>
+            <Button type="submit">Generate key</Button>
           </div>
           <FieldError>{error}</FieldError>
         </Field>
       </form>
-      {key && (
+      {key ? (
         <div ref={resultRef} className={pageHidden ? 'invisible' : ''}>
           <ResultCard title="Key" digits={key} outdated={false} className="bg-muted dark:bg-background/30" />
         </div>
+      ) : (
+        <KeyPlaceholder />
       )}
     </div>
   );

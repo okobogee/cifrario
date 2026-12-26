@@ -27,7 +27,7 @@ export function CopyButton({ value, label, disabled, onCopy }: Props) {
         </PopoverTrigger>
       </IconTooltip>
       <PopoverContent className="w-56" role="alert">
-        Couldn't copy. Select the text and copy it yourself.
+        Could not copy. Select the text and copy it yourself.
       </PopoverContent>
     </Popover>
   );

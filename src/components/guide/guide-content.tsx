@@ -8,7 +8,7 @@ import { WorkflowDiagram } from '@/components/guide/workflow-diagram';
 
 const encryptSteps = [
   'Write each character as its 3-digit code from the ASCII table below.',
-  'Get one random digit (0–9) for each of those digits. This is your key. The Get key only button on the Encrypt tab can make them for you.',
+  'Get one random digit (0–9) for each of those digits. This is your key. The Generate key only button on the Encrypt tab can make them for you.',
   'Subtract the key, digit by digit, adding 10 when the result is below zero. This is your cipher.',
 ];
 
@@ -43,7 +43,7 @@ export function GuideContent() {
         </ul>
         <p className="mt-4">
           Checksum: add up the 3-digit groups of the key or cipher and keep the last three digits, as in{' '}
-          <ChecksumExample />. It won’t catch swapped groups.
+          <ChecksumExample />. It will not catch swapped groups.
         </p>
       </GuideCard>
       <GuideCard title="Character codes (ASCII)">

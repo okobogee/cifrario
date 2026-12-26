@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { useUnloadWarning } from '@/hooks/use-unload-warning';
 import { generateRandomDigits } from '@/lib/random/generate-random-digits';
 
+export const defaultCharacters = 20;
 const maximumCharacters = 128;
 
 export function useKeyGeneration() {
-  const [characters, setCharacters] = useState('20');
+  const [characters, setCharacters] = useState(String(defaultCharacters));
   const [key, setKey] = useState('');
   const [error, setError] = useState('');
   useUnloadWarning(!!key);
