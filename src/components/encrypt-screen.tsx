@@ -5,6 +5,7 @@ import { EmptyPanel } from '@/components/empty-panel';
 import { GeneratorSettings } from '@/components/generator-settings';
 import { FormActions } from '@/components/form-actions';
 import { InfoButton } from '@/components/info-button';
+import { KeyOnlyDialog } from '@/components/key-only-dialog';
 import { PlaintextField } from '@/components/plaintext-field';
 import { ResultCard } from '@/components/result-card';
 import { SectionHeading } from '@/components/section-heading';
@@ -65,6 +66,7 @@ export function EncryptScreen() {
       <FieldGroup className="gap-3" onKeyDown={submitOnShortcut(requestEncrypt)}>
         <PlaintextField
           key={clearCount}
+          labelAction={<KeyOnlyDialog />}
           value={password}
           invalid={!!error}
           onChange={encryption.typePassword}

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeAll, expect, test } from 'vitest';
 import { DecryptScreen } from './decrypt-screen';
 import { EncryptScreen } from './encrypt-screen';
@@ -60,4 +60,46 @@ test.each([
   type(screen.getByLabelText('Key checksum'), keyChecksum);
   fireEvent.click(button('Decrypt'));
   expect(screen.getByText(note)).toBeTruthy();
+});
+
+const openKeyOnly = () => {
+  render(<EncryptScreen />);
+  fireEvent.click(button('Key Only'));
+};
+
+test('makes three Key digits per character and replaces them without asking', () => {
+  openKeyOnly();
+  expect(reloadAsks()).toBe(false);
+  type(screen.getByLabelText('Number of characters to encrypt'), '4');
+  fireEvent.click(button('Make Key'));
+  expect(screen.getByText(/^\d{3}( \d{3}){3}$/)).toBeTruthy();
+  expect(reloadAsks()).toBe(true);
+  fireEvent.click(button('Make Key'));
+  expect(asks()).toBe(false);
+});
+
+test('closing loses the Key without asking', async () => {
+  openKeyOnly();
+  fireEvent.click(button('Make Key'));
+  fireEvent.click(button('Close'));
+  expect(asks()).toBe(false);
+  await waitFor(() => expect(reloadAsks()).toBe(false));
+  fireEvent.click(button('Key Only'));
+  expect(screen.queryByRole('button', { name: 'Copy Key' })).toBeNull();
+});
+
+test.each(['', '0', '129', '2.5'])('refuses "%s" characters', (characters) => {
+  openKeyOnly();
+  type(screen.getByLabelText('Number of characters to encrypt'), characters);
+  fireEvent.click(button('Make Key'));
+  expect(screen.getByText('Enter a number of characters from 1 to 128.')).toBeTruthy();
+  expect(screen.queryByText('Checksum')).toBeNull();
+});
+
+test('the shortcut in Key Only does not also encrypt', () => {
+  openKeyOnly();
+  fireEvent.keyDown(screen.getByLabelText('Number of characters to encrypt'), { key: 'Enter', ctrlKey: true });
+  expect(screen.getByText('Checksum')).toBeTruthy();
+  expect(screen.queryByText(/Plaintext to encrypt|Enter the Plaintext/)).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Copy Cipher', hidden: true })).toBeNull();
 });

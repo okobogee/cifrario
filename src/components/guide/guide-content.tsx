@@ -8,7 +8,7 @@ import { WorkflowDiagram } from '@/components/guide/workflow-diagram';
 
 const encryptSteps = [
   'Write each character as its 3-digit code from the ASCII table below.',
-  'Get one random digit (0–9) for each of those digits. This is your Key.',
+  'Get one random digit (0–9) for each of those digits. This is your Key. The Key Only button on the Encrypt tab can make them for you.',
   'Subtract the Key, digit by digit, adding 10 when the result is below zero. This is your Cipher.',
 ];
 

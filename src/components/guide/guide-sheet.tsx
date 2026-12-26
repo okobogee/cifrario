@@ -1,6 +1,7 @@
 import { useRef, type RefObject } from 'react';
 import { GuideContent } from '@/components/guide/guide-content';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { linkClass } from '@/lib/link-class';
 
 const columnClass = 'mx-auto w-full max-w-[440px] desktop:max-w-[1024px] print:max-w-none';
 const gutterClass = '[scrollbar-gutter:stable_both-edges] print:overflow-visible print:[scrollbar-gutter:auto]';
@@ -40,7 +41,7 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
                 href="https://en.wikipedia.org/wiki/One-time_pad"
                 target="_blank"
                 rel="noreferrer"
-                className="underline underline-offset-4 hover:text-foreground"
+                className={linkClass}
               >
                 one-time pad
               </a>{' '}

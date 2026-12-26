@@ -14,9 +14,10 @@ type Props = {
   onChange?: (value: string) => void;
   onCopy?: () => void;
   actions?: ReactNode;
+  labelAction?: ReactNode;
 };
 
-export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Props) {
+export function PlaintextField({ value, invalid, onChange, onCopy, actions, labelAction }: Props) {
   const [visible, setVisible] = useState(false);
   const [replacedValue, setReplacedValue] = useState('');
   const [showCodes, setShowCodes] = useState(false);
@@ -50,8 +51,9 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Pr
   return (
     // Only the border turns red: the label stays readable.
     <Field data-invalid={invalid} className="data-[invalid=true]:text-foreground">
-      <div className="-mb-1 flex h-6 items-center">
+      <div className="-mb-1 flex h-6 items-center justify-between">
         <FieldLabel htmlFor={id}>Plaintext</FieldLabel>
+        {labelAction}
       </div>
       <InputGroup className="overflow-hidden desktop:min-h-[188px]">
         <InputGroupTextarea

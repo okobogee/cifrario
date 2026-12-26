@@ -13,7 +13,7 @@ Everything runs in your browser. Your Plaintext, Cipher and Key are never sent o
 ### Encrypt by hand
 
 1. Write each character of the Plaintext as its 3-digit ASCII code: `H` is `072`.
-2. Get one random digit (0–9) for each of those digits. This is the Key.
+2. Get one random digit (0–9) for each of those digits. This is the Key. The Key Only button on the app's Encrypt tab can make them for you.
 3. Subtract the Key from the Plaintext digit by digit, adding 10 when the result is below zero. This is the Cipher.
 
 Example with the Plaintext `Hi!`:
