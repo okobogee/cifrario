@@ -11,12 +11,12 @@ import { useScrollIntoView } from '@/hooks/use-scroll-into-view';
 import { submitOnShortcut } from '@/lib/submit-on-shortcut';
 
 const fields = [
-  { name: 'cipher', label: 'Cipher', edge: 'zigzag-bottom' },
-  { name: 'key', label: 'Key', edge: 'zigzag-top' },
+  { name: 'key', label: 'Key', edge: 'zigzag-bottom' },
+  { name: 'cipher', label: 'Cipher', edge: 'zigzag-top' },
 ] as const;
 
 const decryptingHelp =
-  'Enter the Cipher and the Key exactly as you saved them. Spaces and dashes between digits are ignored. Both must have the same length. Checksums are optional, but they help catch typos.';
+  'Enter the key and the cipher exactly as you saved them.\n\nChecksums are optional, but they help you catch copying mistakes.';
 
 export function DecryptScreen() {
   const { inputs, changeInput, password, checkNote, error, decrypt, clear } = useDecryption();
@@ -27,7 +27,7 @@ export function DecryptScreen() {
   return (
     <div className="grid items-start gap-8 desktop:grid-cols-2">
       <FieldGroup className="gap-3" onKeyDown={submitOnShortcut(decrypt)}>
-        <SectionHeading title="Cipher and Key">
+        <SectionHeading title="Key and cipher">
           <InfoButton label="decrypting" text={decryptingHelp} />
           <FieldDescription id="checksumNote" className="ml-auto self-end text-xs">
             Checksums are optional
@@ -62,7 +62,7 @@ export function DecryptScreen() {
           </FieldDescription>
         </div>
       ) : (
-        <EmptyPanel title="Plaintext" text="Your Plaintext will appear here." />
+        <EmptyPanel title="Text" text="Your text will appear here." />
       )}
     </div>
   );

@@ -160,7 +160,7 @@
   }
 }
 
-/* Cipher and Key face each other with level zigzag edges. The mask clips the ring, so the outline is redrawn inside,
+/* Key and cipher face each other with level zigzag edges. The mask clips the ring, so the outline is redrawn inside,
    in opaque colors: translucent ones add up where the teeth cross the sides. */
 @media screen {
   .zigzag-pair {

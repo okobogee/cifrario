@@ -10,9 +10,9 @@ export function DecryptExample() {
       <ExampleTable
         rows={[
           ['', [...plaintext]],
-          ['Cipher', splitIntoGroups(cipher)],
           ['Key', splitIntoGroups(key)],
-          ['Plaintext', splitIntoGroups(decryptDigits(cipher, key))],
+          ['Cipher', splitIntoGroups(cipher)],
+          ['Text', splitIntoGroups(decryptDigits(cipher, key))],
         ]}
       />
       <p className="text-muted-foreground desktop:max-lg:min-h-[2lh] print:min-h-[2lh]">

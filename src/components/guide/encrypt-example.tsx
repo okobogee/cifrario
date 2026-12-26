@@ -9,7 +9,7 @@ export function EncryptExample() {
       <ExampleTable
         rows={[
           ['', [...plaintext]],
-          ['Plaintext', splitIntoGroups(plaintextDigits)],
+          ['Text', splitIntoGroups(plaintextDigits)],
           ['Key', splitIntoGroups(key)],
           ['Cipher', splitIntoGroups(cipher)],
         ]}

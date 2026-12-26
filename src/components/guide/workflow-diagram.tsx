@@ -26,19 +26,19 @@ function Step({ label }: { label: string }) {
 export function WorkflowDiagram() {
   return (
     <div className="flex flex-col items-center gap-2 desktop:flex-row print:flex-row print:gap-1">
-      <Value label="Plaintext" value={plaintext} className="border" />
+      <Value label="Text" value={plaintext} className="border" />
       <Step label="ASCII codes" />
       <Value label="Digits" value={formatDigits(plaintextDigits)} className="border" />
-      <Step label="Subtract a random Key" />
+      <Step label="Subtract a random key" />
       <div className="flex flex-col gap-1.5 text-center">
-        <Value
-          label="Cipher"
-          value={formatDigits(cipher)}
-          className="border bg-muted [&>div:first-child]:text-foreground/70"
-        />
         <Value
           label="Key"
           value={formatDigits(key)}
+          className="border bg-muted [&>div:first-child]:text-foreground/70"
+        />
+        <Value
+          label="Cipher"
+          value={formatDigits(cipher)}
           className="border bg-muted [&>div:first-child]:text-foreground/70"
         />
         <span className="text-xs text-muted-foreground">Store them apart</span>
@@ -46,7 +46,7 @@ export function WorkflowDiagram() {
       <Step label="Add them to decrypt" />
       <Value label="Digits" value={formatDigits(decryptDigits(cipher, key))} className="border" />
       <Step label="ASCII table" />
-      <Value label="Plaintext" value={plaintext} className="border" />
+      <Value label="Text" value={plaintext} className="border" />
     </div>
   );
 }

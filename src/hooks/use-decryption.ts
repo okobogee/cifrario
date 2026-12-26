@@ -12,7 +12,7 @@ export function useDecryption() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<DecryptError>();
   useUnloadWarning(!!password);
-  // Inputs cannot change without clearing the Plaintext, so this always describes the current result.
+  // Inputs cannot change without clearing the text, so this always describes the current result.
   const checkNote = describeChecksumCheck(inputs.cipherChecksum.trim(), inputs.keyChecksum.trim());
 
   function changeInput(name: keyof Inputs, value: string) {

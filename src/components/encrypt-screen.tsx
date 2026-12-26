@@ -2,6 +2,7 @@ import { RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { EmptyPanel } from '@/components/empty-panel';
+import { GuideLink } from '@/components/guide/guide-link';
 import { GeneratorSettings } from '@/components/generator-settings';
 import { FormActions } from '@/components/form-actions';
 import { InfoButton } from '@/components/info-button';
@@ -19,7 +20,14 @@ import { useScrollIntoView } from '@/hooks/use-scroll-into-view';
 import { submitOnShortcut } from '@/lib/submit-on-shortcut';
 
 const resultsHelp =
-  'Your Plaintext is split into a Cipher and a Key. You need both to get the Plaintext back, so store them in different places. Either one alone reveals only the length of the Plaintext.\n\nEach checksum is the last three digits of the sum of the 3‑digit groups in the Cipher or Key. Use it to check that you copied the digits correctly.';
+  'Your text has been turned into numbers and split into a key and cipher. You need both to get your original text back, so store them separately.\n\nChecksums are optional and help you catch copying mistakes. To calculate one by hand, add up the 3‑digit groups of the key or cipher and keep the last three digits of the total.';
+
+const introduction = (
+  <>
+    Your text is turned into numbers and split into a key and cipher. You need both to get your original text back. See{' '}
+    <GuideLink />.
+  </>
+);
 
 export function EncryptScreen() {
   const encryption = useEncryption();
@@ -33,7 +41,7 @@ export function EncryptScreen() {
 
   const requestEncrypt = () =>
     confirmIf(hasResult, {
-      title: 'Make a new Cipher and Key?',
+      title: 'Make a new key and cipher?',
       description: "The new ones won't work with the current ones. If you saved either one, save both again.",
       action: 'Replace',
       onConfirm: encrypt,
@@ -41,8 +49,8 @@ export function EncryptScreen() {
 
   const requestGenerate = () =>
     confirmIf(hasResult || encryption.typedOrCopied, {
-      title: 'Replace the Plaintext?',
-      description: hasResult ? 'Your Plaintext, Cipher and Key will be removed.' : 'Your Plaintext will be removed.',
+      title: 'Replace the text?',
+      description: hasResult ? 'Your text, key and cipher will be removed.' : 'Your text will be removed.',
       action: 'Replace',
       onConfirm: () => {
         clear();
@@ -53,7 +61,7 @@ export function EncryptScreen() {
   const requestClear = () =>
     confirmIf(hasResult || !!password, {
       title: 'Clear everything?',
-      description: hasResult ? 'Your Plaintext, Cipher and Key will be removed.' : 'Your Plaintext will be removed.',
+      description: hasResult ? 'Your text, key and cipher will be removed.' : 'Your text will be removed.',
       action: 'Clear',
       onConfirm: () => {
         clear();
@@ -89,22 +97,23 @@ export function EncryptScreen() {
         <FormActions submitLabel="Encrypt" onSubmit={requestEncrypt} onClear={requestClear}>
           <FieldError className="desktop:flex-1">{error || generator.error}</FieldError>
         </FormActions>
+        {!result && <p className="text-center text-sm text-muted-foreground desktop:hidden">{introduction}</p>}
       </FieldGroup>
       {result ? (
         <section ref={resultsRef} className="grid gap-3">
-          <SectionHeading title="Cipher and Key">
+          <SectionHeading title="Key and cipher">
             <InfoButton label="results" text={resultsHelp} />
             <p role="status" className="ml-auto text-xs text-muted-foreground">
-              {outdated ? 'Plaintext changed' : ''}
+              {outdated ? 'Text changed' : ''}
             </p>
           </SectionHeading>
           <div className={`zigzag-pair grid gap-5 ${outdated ? 'opacity-50' : ''} ${pageHidden ? 'invisible' : ''}`}>
-            <ResultCard className="zigzag-bottom" title="Cipher" digits={result.cipher} outdated={outdated} />
-            <ResultCard className="zigzag-top" title="Key" digits={result.key} outdated={outdated} />
+            <ResultCard className="zigzag-bottom" title="Key" digits={result.key} outdated={outdated} />
+            <ResultCard className="zigzag-top" title="Cipher" digits={result.cipher} outdated={outdated} />
           </div>
         </section>
       ) : (
-        <EmptyPanel title="Cipher and Key" text="Your Cipher and Key will appear here." />
+        <EmptyPanel title="Key and cipher" text={introduction} />
       )}
       <ConfirmDialog confirmation={confirmation} open={open} onOpenChange={setOpen} />
     </div>

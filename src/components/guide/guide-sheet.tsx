@@ -45,7 +45,7 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
               >
                 one-time pad
               </a>{' '}
-              to split your text into a Cipher and a Key. It’s ideal for passwords and recovery codes: store the two
+              to split your text into a key and cipher. It’s ideal for passwords and recovery codes: store the two
               apart, since you need both to get the text back. You can do it all with pen and paper.
             </SheetDescription>
             <GuideContent />

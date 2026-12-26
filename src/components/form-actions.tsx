@@ -19,12 +19,12 @@ export function FormActions({ submitLabel, onSubmit, onClear, children }: FormAc
         <Button
           size="lg"
           variant={isDesktop ? 'ghost' : 'outline'}
-          className="px-5 desktop:text-muted-foreground"
+          className="desktop:text-muted-foreground"
           onClick={onClear}
         >
           Clear
         </Button>
-        <Button size="lg" className="flex-1 px-8 desktop:flex-none" onClick={onSubmit}>
+        <Button size="lg" className="flex-1 desktop:flex-none" onClick={onSubmit}>
           {submitLabel}
         </Button>
       </div>

@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { GuideSheet } from '@/components/guide/guide-sheet';
+import { useState } from 'react';
+import { GuideLink } from '@/components/guide/guide-link';
 import { KeyForm } from '@/components/key-form';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,11 +20,10 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
-import { linkClass } from '@/lib/link-class';
 import { useIsDesktop } from '@/hooks/use-is-desktop';
 import { useKeyGeneration } from '@/hooks/use-key-generation';
 
-const title = 'Key Only';
+const title = 'Get key only';
 // The pseudo-element makes the tap area larger than the button, which has to fit the label row.
 const trigger = (
   <Button variant="outline" size="xs" className="relative after:absolute after:-inset-x-1 after:-inset-y-2" />
@@ -34,27 +33,14 @@ export function KeyOnlyDialog() {
   const isDesktop = useIsDesktop();
   const generation = useKeyGeneration();
   const [open, setOpen] = useState(false);
-  const [guideOpen, setGuideOpen] = useState(false);
-  const guideLinkRef = useRef<HTMLButtonElement>(null);
 
   const description = (
     <>
-      For encrypting by hand, so you never need to enter your Plaintext on this device. See{' '}
-      <button
-        ref={guideLinkRef}
-        type="button"
-        className={`cursor-pointer ${linkClass}`}
-        onClick={() => setGuideOpen(true)}
-      >
-        How it works
-      </button>{' '}
-      for the steps.
+      For encrypting by hand, if you prefer not to enter your text in this app. See <GuideLink />.
     </>
   );
-  // Inside the dialog or drawer, so it opens on top and the Key is kept.
-  const guide = <GuideSheet open={guideOpen} onOpenChange={setGuideOpen} finalFocus={guideLinkRef} />;
 
-  // After the closing animation, so the Key doesn't vanish while still on screen.
+  // After the closing animation, so the key doesn't vanish while still on screen.
   function discardWhenClosed(isOpen: boolean) {
     if (!isOpen) generation.discard();
   }
@@ -69,7 +55,6 @@ export function KeyOnlyDialog() {
             <DialogDescription className="text-xs">{description}</DialogDescription>
           </DialogHeader>
           <KeyForm generation={generation} />
-          {guide}
         </DialogContent>
       </Dialog>
     );
@@ -95,7 +80,6 @@ export function KeyOnlyDialog() {
         <DrawerFooter className="pt-4">
           <DrawerClose render={<Button size="lg" />}>Close</DrawerClose>
         </DrawerFooter>
-        {guide}
       </DrawerContent>
     </Drawer>
   );

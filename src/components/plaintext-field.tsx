@@ -1,6 +1,7 @@
 import { Binary, Eye, EyeOff } from 'lucide-react';
 import { useCallback, useId, useState, type ReactNode } from 'react';
 import { CopyButton } from '@/components/copy-button';
+import { IconTooltip } from '@/components/icon-tooltip';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '@/components/ui/input-group';
 import { usePageHidden } from '@/hooks/use-page-hidden';
@@ -21,7 +22,7 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions, labe
   const [visible, setVisible] = useState(false);
   const [replacedValue, setReplacedValue] = useState('');
   const [showCodes, setShowCodes] = useState(false);
-  // The codes are masked separately, so turning them off restores the Plaintext as it was.
+  // The codes are masked separately, so turning them off restores the text as it was.
   const [codesMasked, setCodesMasked] = useState(false);
   const revealed = showCodes ? !codesMasked : visible;
   const id = useId();
@@ -52,7 +53,7 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions, labe
     // Only the border turns red: the label stays readable.
     <Field data-invalid={invalid} className="data-[invalid=true]:text-foreground">
       <div className="-mb-1 flex h-6 items-center justify-between">
-        <FieldLabel htmlFor={id}>Plaintext</FieldLabel>
+        <FieldLabel htmlFor={id}>Text</FieldLabel>
         {labelAction}
       </div>
       <InputGroup className="overflow-hidden desktop:min-h-[188px]">
@@ -76,31 +77,30 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions, labe
         <InputGroupAddon align="block-end">
           {actions}
           <div className="ml-auto flex">
-            <InputGroupButton
-              size="icon-sm"
-              variant={showCodes ? 'secondary' : 'ghost'}
-              aria-label="ASCII codes"
-              title="ASCII codes"
-              aria-pressed={showCodes}
-              onClick={() => {
-                setShowCodes(!showCodes);
-                setCodesMasked(false);
-              }}
-            >
-              <Binary />
-            </InputGroupButton>
-            <InputGroupButton
-              size="icon-sm"
-              aria-label={revealed ? 'Hide Plaintext' : 'Show Plaintext'}
-              onClick={() => (showCodes ? setCodesMasked(!codesMasked) : setVisible(!visible))}
-            >
-              {revealed ? <EyeOff /> : <Eye />}
-            </InputGroupButton>
-            <CopyButton
-              value={showCodes ? codes : value}
-              label={showCodes ? 'ASCII codes' : 'Plaintext'}
-              onCopy={onCopy}
-            />
+            <IconTooltip label="ASCII codes">
+              <InputGroupButton
+                size="icon-sm"
+                variant={showCodes ? 'secondary' : 'ghost'}
+                aria-label="ASCII codes"
+                aria-pressed={showCodes}
+                onClick={() => {
+                  setShowCodes(!showCodes);
+                  setCodesMasked(false);
+                }}
+              >
+                <Binary />
+              </InputGroupButton>
+            </IconTooltip>
+            <IconTooltip label={revealed ? 'Hide text' : 'Show text'}>
+              <InputGroupButton
+                size="icon-sm"
+                aria-label={revealed ? 'Hide text' : 'Show text'}
+                onClick={() => (showCodes ? setCodesMasked(!codesMasked) : setVisible(!visible))}
+              >
+                {revealed ? <EyeOff /> : <Eye />}
+              </InputGroupButton>
+            </IconTooltip>
+            <CopyButton value={showCodes ? codes : value} label={showCodes ? 'ASCII codes' : 'text'} onCopy={onCopy} />
           </div>
         </InputGroupAddon>
       </InputGroup>

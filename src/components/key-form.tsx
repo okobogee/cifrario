@@ -37,9 +37,7 @@ export function KeyForm({ generation }: { generation: ReturnType<typeof useKeyGe
               aria-invalid={!!error}
               onChange={(event) => changeCharacters(event.target.value)}
             />
-            <Button type="submit" size="lg" className="flex-1 px-8">
-              Make Key
-            </Button>
+            <Button type="submit">Make key</Button>
           </div>
           <FieldError>{error}</FieldError>
         </Field>

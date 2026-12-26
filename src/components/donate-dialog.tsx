@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/drawer';
 import { useIsDesktop } from '@/hooks/use-is-desktop';
 
-const title = 'Support Cifrario Text';
+const title = 'Donate';
 const description =
   'Cifrario Text is free and open source. If you find it useful, please consider donating to support its development.';
 

@@ -1,6 +1,7 @@
 import { SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
 import { GeneratorFields, type GeneratorFieldsProps } from '@/components/generator-fields';
+import { IconTooltip } from '@/components/icon-tooltip';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -33,16 +34,18 @@ export function GeneratorSettings(props: GeneratorFieldsProps) {
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger render={trigger}>
-          <SlidersHorizontal />
-        </DialogTrigger>
+        <IconTooltip label={title}>
+          <DialogTrigger render={trigger}>
+            <SlidersHorizontal />
+          </DialogTrigger>
+        </IconTooltip>
         <DialogContent className="max-h-[90dvh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
           </DialogHeader>
           <GeneratorFields {...props} />
           <DialogFooter>
-            <DialogClose render={<Button size="lg" className="px-8" />}>Done</DialogClose>
+            <DialogClose render={<Button size="lg" />}>Done</DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -51,9 +54,11 @@ export function GeneratorSettings(props: GeneratorFieldsProps) {
 
   return (
     <Drawer open={open} onOpenChange={setOpen} showSwipeHandle>
-      <DrawerTrigger render={trigger}>
-        <SlidersHorizontal />
-      </DrawerTrigger>
+      <IconTooltip label={title}>
+        <DrawerTrigger render={trigger}>
+          <SlidersHorizontal />
+        </DrawerTrigger>
+      </IconTooltip>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>{title}</DrawerTitle>

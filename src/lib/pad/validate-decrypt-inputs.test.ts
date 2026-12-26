@@ -12,10 +12,10 @@ describe('validateDecryptInputs', () => {
   it.each([
     [{ cipher: '' }, 'Fill in', ['cipher']],
     [{ cipher: '97727a' }, 'digits only', ['cipher']],
-    [{ cipher: '977' }, 'Cipher has 3 fewer digits', ['cipher', 'key']],
+    [{ cipher: '977' }, 'cipher has 3 fewer digits', ['cipher', 'key']],
     [{ cipher: '9772', key: '1059' }, 'groups of 3', ['cipher', 'key']],
-    [{ cipherChecksum: '000' }, "Cipher doesn't match", ['cipher']],
-    [{ keyChecksum: '000' }, "Key doesn't match", ['key']],
+    [{ cipherChecksum: '000' }, "cipher doesn't match", ['cipher']],
+    [{ keyChecksum: '000' }, "key doesn't match", ['key']],
   ])('rejects %o', (change, message, fields) => {
     const error = validateDecryptInputs({ ...valid, ...change });
     expect(error?.message).toMatch(message);

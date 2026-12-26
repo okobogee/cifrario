@@ -13,7 +13,7 @@ export function ResultCard({ title, digits, outdated, className }: Props) {
       <CardHeader>
         <CardTitle className="text-sm">{title}</CardTitle>
         <CardAction className="-translate-y-1.5">
-          <CopyButton value={groups.join(' ')} label={title} disabled={outdated} />
+          <CopyButton value={groups.join(' ')} label={title.toLowerCase()} disabled={outdated} />
         </CardAction>
       </CardHeader>
       <CardContent className="-mb-1 max-h-[10lh] min-h-12 overflow-y-auto row-stripes font-mono text-base leading-7 [word-spacing:calc(1rem-1ch)] md:text-sm md:leading-6 print:max-h-none">
@@ -23,7 +23,7 @@ export function ResultCard({ title, digits, outdated, className }: Props) {
         <p className="font-medium text-muted-foreground">
           Checksum <span className="ml-2 font-mono text-base font-normal text-foreground md:text-sm">{checksum}</span>
         </p>
-        <CopyButton value={checksum} label={`${title} checksum`} disabled={outdated} />
+        <CopyButton value={checksum} label={`${title.toLowerCase()} checksum`} disabled={outdated} />
       </CardFooter>
     </Card>
   );
