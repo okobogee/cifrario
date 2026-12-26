@@ -84,14 +84,17 @@ Built with React, TypeScript, Vite and Tailwind, using stock shadcn components o
     src/hooks        React state
     src/lib          pad, randomness, generator and theme logic
 
+## Deploying
+
+Publish the site with [Surge](https://surge.sh), installed once with `npm install -g surge`:
+
+    npm run deploy
+
 ## Releases
 
-Attach the built file and its checksum to each GitHub release:
+Attach both files from the `release` folder to each GitHub release:
 
-    npm run build
-    file="cifrario-text-$(node -p "require('./package.json').version").html"
-    cp dist/index.html "$file"
-    sha256sum "$file" > "$file.sha256"
+    npm run release
 
 To verify a download, put both files in one folder and run:
 

@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "release": "npm run build && node scripts/create-release.js",
+    "deploy": "npm run build && surge dist cifrariotext.surge.sh",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
