@@ -65,7 +65,7 @@ Before committing, run `npm run format`, then `npm test`, `npm run lint` and `np
 - A new CSS-only dependency goes in `stylePackages` in `license-notice.ts`.
 - The charset declaration must stay within the first 1024 bytes of the built page.
 - How it works and the README explain the same method. Update both.
-- Retake `docs/screenshot.png` (from `npm run preview`) when the Encrypt tab changes, and `docs/ascii-table.png` when the table changes.
+- Retake `docs/screenshot.png` (from `npm run preview`) when the Encrypt tab changes.
 - Check visual changes on mobile (390px) and desktop (1280px), in both themes.
 
 ## Settled decisions
