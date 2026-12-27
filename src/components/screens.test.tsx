@@ -88,11 +88,11 @@ test('closing loses the key without asking', async () => {
   expect(screen.queryByRole('button', { name: 'Copy key' })).toBeNull();
 });
 
-test.each(['', '0', '129', '2.5'])('refuses "%s" characters', (characters) => {
+test.each(['', '0', '257', '2.5'])('refuses "%s" characters', (characters) => {
   openKeyOnly();
   type(screen.getByLabelText('Number of characters to encrypt'), characters);
   fireEvent.click(button('Generate key'));
-  expect(screen.getByText('Enter a number of characters from 1 to 128.')).toBeTruthy();
+  expect(screen.getByText('Enter a number of characters from 1 to 256.')).toBeTruthy();
   expect(screen.getByText('Your key will appear here.')).toBeTruthy();
 });
 

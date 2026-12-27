@@ -3,7 +3,7 @@ import { useUnloadWarning } from '@/hooks/use-unload-warning';
 import { generateRandomDigits } from '@/lib/random/generate-random-digits';
 
 export const defaultCharacters = 20;
-const maximumCharacters = 128;
+const maximumCharacters = 256;
 
 export function useKeyGeneration() {
   const [characters, setCharacters] = useState(String(defaultCharacters));
