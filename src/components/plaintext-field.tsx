@@ -58,7 +58,7 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Pr
         <InputGroupTextarea
           id={id}
           className={cn(
-            'max-h-[calc(10lh+1rem)] min-h-28 font-mono break-all placeholder:[-webkit-text-security:none] desktop:min-h-0 print:max-h-none [&::-webkit-scrollbar-track]:mt-4',
+            'max-h-[calc(10lh+23px)] min-h-28 px-3.75 pt-3.75 font-mono break-all placeholder:[-webkit-text-security:none] desktop:min-h-0 print:max-h-none [&::-webkit-scrollbar-track]:mt-4',
             !revealed && !showCodes && '[-webkit-text-security:disc]',
             showCodes && 'break-normal [word-spacing:calc(1rem-1ch)] print:invisible',
           )}
@@ -73,7 +73,7 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Pr
           onChange={(event) => changeValue(event.target)}
           onCopy={onCopy}
         />
-        <InputGroupAddon align="block-end">
+        <InputGroupAddon align="block-end" className="p-3 max-[22.5rem]:gap-0.5">
           {actions}
           <div className="ml-auto flex">
             <IconTooltip label="ASCII codes">

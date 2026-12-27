@@ -39,7 +39,11 @@ export function licenseNotice(): Plugin {
       ]
         .join('\n\n----\n\n')
         .replaceAll('--\x3e', '-- >');
-      page.source = String(page.source).replace(/<!doctype html>/i, (doctype) => `${doctype}\n<!--\n${notice}\n-->`);
+      // After the charset declaration, which browsers only look for in the first 1024 bytes.
+      page.source = String(page.source).replace(
+        /<meta charset=[^>]*>/i,
+        (charset) => `${charset}\n<!--\n${notice}\n-->`,
+      );
     },
   };
 }

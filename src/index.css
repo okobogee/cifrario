@@ -164,6 +164,12 @@
 
 /* Thin scrollbars with a thumb that stays at least 3:1 against every surface. */
 @media screen {
+  :root {
+    --scrollbar-thumb: var(--muted-foreground);
+  }
+  .dark {
+    --scrollbar-thumb: color-mix(in srgb, var(--muted-foreground) 70%, transparent);
+  }
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -176,7 +182,7 @@
     min-height: 40px;
     border: 2px solid transparent;
     border-radius: 9999px;
-    background: var(--muted-foreground) content-box;
+    background: var(--scrollbar-thumb) content-box;
   }
   ::-webkit-scrollbar-thumb:hover,
   ::-webkit-scrollbar-thumb:active {
@@ -186,7 +192,7 @@
   @supports not selector(::-webkit-scrollbar) {
     * {
       scrollbar-width: thin;
-      scrollbar-color: var(--muted-foreground) transparent;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
     }
   }
 }
