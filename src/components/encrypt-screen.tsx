@@ -106,7 +106,7 @@ export function EncryptScreen() {
         {!result && <p className="mt-3 text-center text-sm text-muted-foreground desktop:hidden">{introduction}</p>}
       </FieldGroup>
       {result ? (
-        <section ref={resultsRef} className="grid gap-3">
+        <section ref={resultsRef} className="grid scroll-mt-5 gap-3">
           <SectionHeading title="Key and cipher">
             <InfoButton label="results" text={resultsHelp} />
             <p role="status" className="ml-auto text-xs text-muted-foreground">

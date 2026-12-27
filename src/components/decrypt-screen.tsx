@@ -22,7 +22,7 @@ export function DecryptScreen() {
   const { inputs, changeInput, plaintext, checkNote, error, decrypt, clear } = useDecryption();
   const pageHidden = useIsPageHidden();
   const resultRef = useScrollIntoView(plaintext);
-  const errorRef = useScrollIntoView(error);
+  const errorRef = useScrollIntoView(error, 'nearest');
 
   return (
     <div className="grid items-start gap-8 desktop:grid-cols-2">
@@ -51,7 +51,7 @@ export function DecryptScreen() {
         </FormActions>
       </FieldGroup>
       {plaintext ? (
-        <div ref={resultRef} className="grid gap-2">
+        <div ref={resultRef} className="grid scroll-mt-5 gap-2">
           <PlaintextField value={plaintext} />
           <FieldDescription role="status" className="text-xs">
             {checkNote}
