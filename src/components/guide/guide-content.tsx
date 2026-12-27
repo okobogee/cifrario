@@ -8,7 +8,7 @@ import { WorkflowDiagram } from '@/components/guide/workflow-diagram';
 
 const encryptSteps = [
   'Write each character as its 3-digit code from the ASCII table below.',
-  'Get one random digit (0–9) for each of those digits. This is your key. The Generate key only button on the Encrypt tab can make them for you.',
+  'Get one random digit (0–9) for each of those digits. This is your key. The “Generate a key only” link on the “Encrypt” tab can make them for you.',
   'Subtract the key, digit by digit, adding 10 when the result is below zero. This is your cipher.',
 ];
 
@@ -37,14 +37,21 @@ export function GuideContent() {
       </div>
       <GuideCard title="Keep it safe">
         <ul className="grid list-disc gap-2 pl-5">
-          <li>Use each key once, and never make up its digits yourself.</li>
-          <li>The cipher shows how long your text is.</li>
-          <li>After encrypting by hand, destroy your working notes.</li>
-          <li>After pasting, copy something else to replace the clipboard. Clipboard history may still keep it.</li>
+          <li>Use each key for one text only. Never make up a key yourself; make sure it is randomly generated.</li>
+          <li>The key and the cipher each reveal how long your text is.</li>
+          <li>
+            After encrypting or decrypting by hand, destroy your notes and calculations so that no one can recover your
+            text from them.
+          </li>
+          <li>
+            The clipboard does not clear automatically. After copying something sensitive, such as the key or cipher,
+            copy something else. Watch for clipboard history apps.
+          </li>
         </ul>
         <p className="mt-4">
-          Checksum: add up the 3-digit groups of the key or cipher and keep the last three digits, as in{' '}
-          <ChecksumExample />. It will not catch swapped groups.
+          Checksum: add up the 3-digit groups of the key or cipher and keep the last three digits. For example,{' '}
+          <ChecksumExample />. It helps confirm that the digits were copied correctly, but not that the groups are in
+          the right order.
         </p>
       </GuideCard>
       <GuideCard title="Character codes (ASCII)">

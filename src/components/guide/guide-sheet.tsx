@@ -18,7 +18,7 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="bottom"
-        className="gap-0 data-[side=bottom]:h-dvh data-[side=bottom]:border-0 print:static print:h-auto print:shadow-none [&>button]:right-3"
+        className="gap-0 bg-background data-[side=bottom]:h-dvh data-[side=bottom]:border-0 print:static print:h-auto print:shadow-none [&>button]:right-3"
         initialFocus={scrollRef}
         finalFocus={finalFocus}
       >
@@ -36,7 +36,6 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
         >
           <div className={`${columnClass} flex flex-col gap-6 px-5 py-6 desktop:px-8 print:px-0`}>
             <div className="flex flex-col gap-2">
-              <p>Everything runs on your device. Nothing you enter is saved or sent anywhere.</p>
               <SheetDescription>
                 Cifrario Text uses a{' '}
                 <a
@@ -47,9 +46,11 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
                 >
                   one-time pad
                 </a>{' '}
-                to split your text into a key and cipher. It is ideal for passwords and recovery codes: store the two
-                apart, since you need both to get the text back. You can do it all with pen and paper.
+                to split your text into a key and cipher. It is ideal for passwords and recovery codes. Store the key
+                and cipher separately, and combine them when you need your text back, either in the app or with pen and
+                paper.
               </SheetDescription>
+              <p>Everything runs on your device. Nothing you enter is saved or sent anywhere.</p>
             </div>
             <GuideContent />
             <p className="text-center text-xs text-muted-foreground">Version {__APP_VERSION__}</p>

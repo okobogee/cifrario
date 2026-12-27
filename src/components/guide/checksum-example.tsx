@@ -4,8 +4,11 @@ import { splitIntoGroups } from '@/lib/pad/split-into-groups';
 
 export function ChecksumExample() {
   return (
-    <span className="font-mono whitespace-nowrap">
-      {splitIntoGroups(cipher).join(' + ')} = {sumGroups(cipher)} → {calculateChecksum(cipher)}
-    </span>
+    <>
+      <span className="font-mono whitespace-nowrap">
+        {splitIntoGroups(cipher).join(' + ')} = {sumGroups(cipher)}
+      </span>
+      , so the checksum is <span className="font-mono">{calculateChecksum(cipher)}</span>
+    </>
   );
 }
