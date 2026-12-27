@@ -27,7 +27,7 @@ export function DigitField({ name, title, digits, checksum, invalid, onDigitsCha
           <FieldLabel htmlFor={name} className="flex-1 leading-5 text-foreground">
             {title}
           </FieldLabel>
-          {invalid && digitCount > 0 && (
+          {digitCount > 0 && (
             <span className="text-xs font-normal whitespace-nowrap">
               {digitCount} {digitCount === 1 ? 'digit' : 'digits'}
             </span>
