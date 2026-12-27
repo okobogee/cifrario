@@ -60,6 +60,7 @@ To host it, upload the whole `dist` folder. The offline home screen app needs HT
 
 ## Keeping it safe
 
+- Losing either the key or the cipher means losing the text.
 - Use each key only once, and never make up its digits yourself.
 - Store the key and the cipher apart.
 - The length of the cipher shows how long the text is.

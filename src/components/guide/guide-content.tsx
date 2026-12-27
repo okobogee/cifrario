@@ -37,6 +37,7 @@ export function GuideContent() {
       </div>
       <GuideCard title="Keep it safe">
         <ul className="grid list-disc gap-2 pl-5">
+          <li>Losing either the key or the cipher means losing your text.</li>
           <li>Use each key for one text only. Never make up a key yourself; make sure it is randomly generated.</li>
           <li>The key and the cipher each reveal how long your text is.</li>
           <li>
