@@ -16,7 +16,7 @@ import {
 import { InputGroupButton } from '@/components/ui/input-group';
 import { useIsDesktop } from '@/hooks/use-is-desktop';
 
-const title = 'Generator settings';
+const title = 'Random settings';
 const trigger = <InputGroupButton size="icon-sm" aria-label={title} />;
 
 export function GeneratorSettings(props: GeneratorFieldsProps) {

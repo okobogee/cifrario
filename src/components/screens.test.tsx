@@ -29,17 +29,17 @@ test('editing marks the results outdated and undoing restores them', () => {
   expect(button('Copy cipher').disabled).toBe(false);
 });
 
-test('Generate asks only when the text was typed or copied', () => {
+test('Random asks only when the text was typed or copied', () => {
   render(<EncryptScreen />);
-  fireEvent.click(button('Generate'));
-  fireEvent.click(button('Generate'));
+  fireEvent.click(button('Random'));
+  fireEvent.click(button('Random'));
   expect(asks()).toBe(false);
   fireEvent.copy(plaintext());
-  fireEvent.click(button('Generate'));
+  fireEvent.click(button('Random'));
   expect(asks()).toBe(true);
 });
 
-test('typed text is protected from Generate, trash and reload', () => {
+test('typed text is protected from Random, trash and reload', () => {
   render(<EncryptScreen />);
   expect(reloadAsks()).toBe(false);
   type(plaintext(), 'secret');
@@ -56,15 +56,15 @@ test.each([
   render(<DecryptScreen />);
   type(screen.getByLabelText('Cipher'), '977279');
   type(screen.getByLabelText('Key'), '105936');
-  type(screen.getByLabelText('Cipher checksum'), cipherChecksum);
-  type(screen.getByLabelText('Key checksum'), keyChecksum);
+  type(screen.getByLabelText('Cipher checksum (optional)'), cipherChecksum);
+  type(screen.getByLabelText('Key checksum (optional)'), keyChecksum);
   fireEvent.click(button('Decrypt'));
   expect(screen.getByText(note)).toBeTruthy();
 });
 
 const openKeyOnly = () => {
   render(<EncryptScreen />);
-  fireEvent.click(button('Generate key only'));
+  fireEvent.click(screen.getAllByRole('button', { name: 'Generate a key only' })[0]);
 };
 
 test('makes three key digits per character and replaces them without asking', () => {
@@ -84,7 +84,7 @@ test('closing loses the key without asking', async () => {
   fireEvent.click(button('Close'));
   expect(asks()).toBe(false);
   await waitFor(() => expect(reloadAsks()).toBe(false));
-  fireEvent.click(button('Generate key only'));
+  fireEvent.click(screen.getAllByRole('button', { name: 'Generate a key only' })[0]);
   expect(screen.queryByRole('button', { name: 'Copy key' })).toBeNull();
 });
 

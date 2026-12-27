@@ -11,12 +11,12 @@ import { useScrollIntoView } from '@/hooks/use-scroll-into-view';
 import { submitOnShortcut } from '@/lib/submit-on-shortcut';
 
 const fields = [
-  { name: 'key', label: 'Key', edge: 'zigzag-bottom' },
-  { name: 'cipher', label: 'Cipher', edge: 'zigzag-top' },
+  { name: 'key', label: 'Key' },
+  { name: 'cipher', label: 'Cipher' },
 ] as const;
 
 const decryptingHelp =
-  'Enter the key and the cipher exactly as you saved them.\n\nChecksums are optional, but they help you catch copying mistakes.';
+  'Enter the key and the cipher exactly as you saved them.\n\nChecksums help you catch copying mistakes.';
 
 export function DecryptScreen() {
   const { inputs, changeInput, password, checkNote, error, decrypt, clear } = useDecryption();
@@ -29,17 +29,13 @@ export function DecryptScreen() {
       <FieldGroup className="gap-3" onKeyDown={submitOnShortcut(decrypt)}>
         <SectionHeading title="Key and cipher">
           <InfoButton label="decrypting" text={decryptingHelp} />
-          <FieldDescription id="checksumNote" className="ml-auto self-end text-xs">
-            Checksums are optional
-          </FieldDescription>
         </SectionHeading>
-        <div className={`zigzag-pair grid gap-5 ${pageHidden ? 'invisible' : ''}`}>
-          {fields.map(({ name, label, edge }) => (
+        <div className={`grid gap-5 ${pageHidden ? 'invisible' : ''}`}>
+          {fields.map(({ name, label }) => (
             <DigitField
               key={name}
               name={name}
               title={label}
-              className={edge}
               digits={inputs[name]}
               checksum={inputs[`${name}Checksum`]}
               invalid={!!error?.fields.includes(name)}

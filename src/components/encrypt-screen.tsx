@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react';
+import { Dices } from 'lucide-react';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { EmptyPanel } from '@/components/empty-panel';
@@ -24,8 +24,12 @@ const resultsHelp =
 
 const introduction = (
   <>
-    Your text will be turned into digits and split into a key and cipher. You will need both to get your original text
-    back. See <GuideLink />.
+    <span className="hidden desktop:inline">Your key and cipher will appear here.</span>
+    <span className="block desktop:mt-3">
+      First time? See <GuideLink />.
+      <br />
+      Encrypting by hand? <KeyOnlyDialog />.
+    </span>
   </>
 );
 
@@ -74,7 +78,6 @@ export function EncryptScreen() {
       <FieldGroup className="gap-3" onKeyDown={submitOnShortcut(requestEncrypt)}>
         <PlaintextField
           key={clearCount}
-          labelAction={<KeyOnlyDialog />}
           value={password}
           invalid={!!error}
           onChange={encryption.typePassword}
@@ -88,7 +91,8 @@ export function EncryptScreen() {
                 disabled={!!generator.error}
                 onClick={requestGenerate}
               >
-                <RefreshCw /> Generate
+                <Dices />
+                Random
               </InputGroupButton>
               <GeneratorSettings options={generator.options} onChange={generator.setOptions} />
             </>
@@ -99,7 +103,7 @@ export function EncryptScreen() {
             <FieldError className="desktop:flex-1">{error || generator.error}</FieldError>
           </div>
         </FormActions>
-        {!result && <p className="text-center text-sm text-muted-foreground desktop:hidden">{introduction}</p>}
+        {!result && <p className="mt-3 text-center text-sm text-muted-foreground desktop:hidden">{introduction}</p>}
       </FieldGroup>
       {result ? (
         <section ref={resultsRef} className="grid gap-3">
@@ -109,9 +113,9 @@ export function EncryptScreen() {
               {outdated ? 'Text changed' : ''}
             </p>
           </SectionHeading>
-          <div className={`zigzag-pair grid gap-5 ${outdated ? 'opacity-50' : ''} ${pageHidden ? 'invisible' : ''}`}>
-            <ResultCard className="zigzag-bottom" title="Key" digits={result.key} outdated={outdated} />
-            <ResultCard className="zigzag-top" title="Cipher" digits={result.cipher} outdated={outdated} />
+          <div className={`grid gap-5 ${outdated ? 'opacity-50' : ''} ${pageHidden ? 'invisible' : ''}`}>
+            <ResultCard title="Key" digits={result.key} outdated={outdated} />
+            <ResultCard title="Cipher" digits={result.cipher} outdated={outdated} />
           </div>
         </section>
       ) : (

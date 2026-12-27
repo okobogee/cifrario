@@ -22,12 +22,11 @@ import {
 } from '@/components/ui/drawer';
 import { useIsDesktop } from '@/hooks/use-is-desktop';
 import { useKeyGeneration } from '@/hooks/use-key-generation';
+import { linkClass } from '@/lib/link-class';
 
 const title = 'Generate key only';
-// The pseudo-element makes the tap area larger than the button, which has to fit the label row.
-const trigger = (
-  <Button variant="outline" size="xs" className="relative h-7 after:absolute after:-inset-x-1 after:-inset-y-2" />
-);
+const triggerLabel = 'Generate a key only';
+const trigger = <button type="button" className={`cursor-pointer ${linkClass}`} />;
 
 export function KeyOnlyDialog() {
   const isDesktop = useIsDesktop();
@@ -48,7 +47,7 @@ export function KeyOnlyDialog() {
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={setOpen} onOpenChangeComplete={discardWhenClosed} disablePointerDismissal>
-        <DialogTrigger render={trigger}>{title}</DialogTrigger>
+        <DialogTrigger render={trigger}>{triggerLabel}</DialogTrigger>
         <DialogContent className="max-h-[90dvh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
@@ -68,7 +67,7 @@ export function KeyOnlyDialog() {
       disablePointerDismissal
       showSwipeHandle
     >
-      <DrawerTrigger render={trigger}>{title}</DrawerTrigger>
+      <DrawerTrigger render={trigger}>{triggerLabel}</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>{title}</DrawerTitle>

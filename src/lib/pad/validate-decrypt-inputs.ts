@@ -13,7 +13,7 @@ export function validateDecryptInputs(inputs: Inputs): DecryptError | undefined 
   const empty = fieldNames.filter((name) => !inputs[name]);
   if (empty.length) return fail('Fill in the key and the cipher.', empty);
   const notDigits = fieldNames.filter((name) => /\D/.test(inputs[name] + inputs[`${name}Checksum`]));
-  if (notDigits.length) return fail('Use digits only. Spaces and dashes are fine.', notDigits);
+  if (notDigits.length) return fail('Use digits only. Spaces and dashes are accepted.', notDigits);
   if (cipher.length !== key.length) {
     const [shorter, longer] = cipher.length < key.length ? ['cipher', 'key'] : ['key', 'cipher'];
     const difference = Math.abs(cipher.length - key.length);

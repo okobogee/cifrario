@@ -35,20 +35,24 @@ export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
           className={`min-h-0 flex-1 overflow-y-auto outline-none print:p-px ${gutterClass}`}
         >
           <div className={`${columnClass} flex flex-col gap-6 px-5 py-6 desktop:px-8 print:px-0`}>
-            <SheetDescription>
-              Cifrario Text uses a{' '}
-              <a
-                href="https://en.wikipedia.org/wiki/One-time_pad"
-                target="_blank"
-                rel="noreferrer"
-                className={linkClass}
-              >
-                one-time pad
-              </a>{' '}
-              to split your text into a key and cipher. It is ideal for passwords and recovery codes: store the two
-              apart, since you need both to get the text back. You can do it all with pen and paper.
-            </SheetDescription>
+            <div className="flex flex-col gap-2">
+              <p>Everything runs on your device. Nothing you enter is saved or sent anywhere.</p>
+              <SheetDescription>
+                Cifrario Text uses a{' '}
+                <a
+                  href="https://en.wikipedia.org/wiki/One-time_pad"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={linkClass}
+                >
+                  one-time pad
+                </a>{' '}
+                to split your text into a key and cipher. It is ideal for passwords and recovery codes: store the two
+                apart, since you need both to get the text back. You can do it all with pen and paper.
+              </SheetDescription>
+            </div>
             <GuideContent />
+            <p className="text-center text-xs text-muted-foreground">Version {__APP_VERSION__}</p>
           </div>
         </div>
       </SheetContent>

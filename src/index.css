@@ -22,7 +22,7 @@
     background-image: repeating-linear-gradient(to bottom, var(--stripe) 0 1lh, transparent 1lh 2lh);
     background-attachment: local;
     background-repeat: no-repeat;
-    background-size: 100% calc(100% - var(--stripes-end, 0px));
+    background-size: 100% 100%;
   }
 }
 
@@ -112,19 +112,19 @@
 @media screen {
   .dark {
     color-scheme: dark;
-    --background: oklch(0.141 0.005 285.823);
+    --background: oklch(0.169 0.004 285.951);
     --foreground: oklch(0.985 0 0);
-    --card: oklch(0.21 0.006 285.885);
+    --card: oklch(0.241 0.008 285.819);
     --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.21 0.006 285.885);
+    --popover: oklch(0.241 0.008 285.819);
     --popover-foreground: oklch(0.985 0 0);
     --primary: oklch(0.92 0.004 286.32);
     --primary-foreground: oklch(0.21 0.006 285.885);
-    --secondary: oklch(0.274 0.006 286.033);
+    --secondary: oklch(0.295 0.007 285.951);
     --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.274 0.006 286.033);
+    --muted: oklch(0.295 0.007 285.951);
     --muted-foreground: oklch(0.705 0.015 286.067);
-    --accent: oklch(0.274 0.006 286.033);
+    --accent: oklch(0.295 0.007 285.951);
     --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
@@ -159,90 +159,6 @@
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
-  }
-}
-
-/* Key and cipher face each other with level zigzag edges. The mask clips the ring, so the outline is redrawn inside,
-   in opaque colors: translucent ones add up where the teeth cross the sides. */
-@media screen {
-  .zigzag-pair {
-    --outline: color-mix(in srgb, var(--foreground) 10%, var(--card));
-    --tooth: 8px;
-    gap: 0;
-  }
-  :is(.zigzag-bottom, .zigzag-top) {
-    position: relative;
-    box-shadow: none;
-  }
-  :is(.zigzag-bottom, .zigzag-top)::before,
-  :is(.zigzag-bottom, .zigzag-top)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  :is(.zigzag-bottom, .zigzag-top)::after {
-    border: 1px solid var(--outline);
-    border-radius: inherit;
-  }
-  :is(.zigzag-bottom, .zigzag-top)::before {
-    height: calc(var(--tooth) + 2px);
-    background: var(--outline);
-    mask-size: calc(2 * var(--tooth)) 100%;
-  }
-  .zigzag-bottom {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-    padding-bottom: calc(var(--card-spacing, 0px) + var(--tooth));
-    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
-  }
-  .zigzag-bottom::before {
-    top: auto;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -2 16 10'%3E%3Cpath d='M-8 8 0 0 8 8 16 0 24 8' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
-    mask-position: 50% 100%;
-  }
-  .zigzag-bottom::after {
-    border-bottom: 0;
-  }
-  .zigzag-top {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-    padding-top: calc(var(--card-spacing, 0px) + var(--tooth));
-    mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) calc(50% + var(--tooth)) /
-      calc(2 * var(--tooth)) 100%;
-  }
-  .zigzag-top::before {
-    bottom: auto;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M-8 8 0 0 8 8 16 0 24 8' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
-    mask-position: 50% 0;
-  }
-  .zigzag-top::after {
-    border-top: 0;
-  }
-
-  /* Fields draw their border the same way, so the focus and error colors follow the teeth. */
-  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top) {
-    --outline: var(--input);
-    border-color: transparent;
-  }
-  .dark [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top) {
-    --outline: color-mix(in srgb, var(--foreground) 19%, var(--background));
-  }
-  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top):has(:focus-visible) {
-    --outline: var(--ring);
-  }
-  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top):has([aria-invalid='true']) {
-    --outline: var(--destructive);
-  }
-  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top)::before,
-  [data-slot='input-group']:is(.zigzag-bottom, .zigzag-top)::after {
-    inset: -1px;
-  }
-  [data-slot='input-group'].zigzag-bottom::before {
-    top: auto;
-  }
-  [data-slot='input-group'].zigzag-top::before {
-    bottom: auto;
   }
 }
 

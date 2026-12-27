@@ -3,27 +3,32 @@ import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from
 import { calculateChecksum } from '@/lib/pad/calculate-checksum';
 import { splitIntoGroups } from '@/lib/pad/split-into-groups';
 
-type Props = { title: string; digits: string; outdated: boolean; className: string };
+type Props = { title: string; digits: string; outdated: boolean; className?: string };
 
-export function ResultCard({ title, digits, outdated, className }: Props) {
+export function ResultCard({ title, digits, outdated, className = '' }: Props) {
   const checksum = calculateChecksum(digits);
   const groups = splitIntoGroups(digits);
   return (
-    <Card size="sm" className={`print:break-inside-avoid print:last:break-before-page ${className}`}>
-      <CardHeader>
+    <Card
+      size="sm"
+      className={`gap-4 bg-input/30 py-4 print:break-inside-avoid print:last:break-before-page ${className}`}
+    >
+      <CardHeader className="px-4">
         <CardTitle className="text-sm">{title}</CardTitle>
-        <CardAction className="-translate-y-1.5">
+        <CardAction className="row-span-1 -my-1.5 -mr-2 text-muted-foreground">
           <CopyButton value={groups.join(' ')} label={title.toLowerCase()} disabled={outdated} />
         </CardAction>
       </CardHeader>
-      <CardContent className="-mb-4 max-h-[calc(10lh+0.75rem)] min-h-15 overflow-y-auto row-stripes pb-3 font-mono text-base leading-7 [--stripes-end:--spacing(3)] [word-spacing:calc(1rem-1ch)] md:text-sm md:leading-6 print:max-h-none">
+      <CardContent className="-mb-4 max-h-[10lh] min-h-12 overflow-y-auto row-stripes px-4 font-mono text-base leading-7 [word-spacing:calc(1rem-1ch)] md:text-sm md:leading-6 print:max-h-none">
         {groups.join(' ')}
       </CardContent>
-      <CardFooter className="justify-between border-t">
-        <p className="font-medium text-muted-foreground">
-          Checksum <span className="ml-2 font-mono text-base font-normal text-foreground md:text-sm">{checksum}</span>
+      <CardFooter className="justify-between border-t px-4 [.border-t]:pt-4">
+        <p className="leading-5 font-medium text-muted-foreground">
+          Checksum <span className="font-mono text-base/5 font-normal text-foreground md:text-sm/5">{checksum}</span>
         </p>
-        <CopyButton value={checksum} label={`${title.toLowerCase()} checksum`} disabled={outdated} />
+        <div className="-my-1.5 -mr-2 flex text-muted-foreground">
+          <CopyButton value={checksum} label={`${title.toLowerCase()} checksum`} disabled={outdated} />
+        </div>
       </CardFooter>
     </Card>
   );

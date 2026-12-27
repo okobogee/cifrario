@@ -25,9 +25,9 @@ export function HeaderMenu({ buttonRef, onOpenGuide, onOpenDonate }: Props) {
     <DropdownMenu>
       <DropdownMenuTrigger
         ref={buttonRef}
-        render={<Button variant="ghost" size="icon" className="-my-1 -mr-1 size-11" aria-label="Menu" />}
+        render={<Button variant="ghost" size="icon" className="-mr-3.75 size-11" aria-label="Menu" />}
       >
-        <Menu />
+        <Menu className="size-5" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto">
         <DropdownMenuItem className={itemClass} onClick={onOpenGuide}>

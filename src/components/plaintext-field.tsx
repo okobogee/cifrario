@@ -15,10 +15,9 @@ type Props = {
   onChange?: (value: string) => void;
   onCopy?: () => void;
   actions?: ReactNode;
-  labelAction?: ReactNode;
 };
 
-export function PlaintextField({ value, invalid, onChange, onCopy, actions, labelAction }: Props) {
+export function PlaintextField({ value, invalid, onChange, onCopy, actions }: Props) {
   const [visible, setVisible] = useState(false);
   const [replacedValue, setReplacedValue] = useState('');
   const [showCodes, setShowCodes] = useState(false);
@@ -52,19 +51,19 @@ export function PlaintextField({ value, invalid, onChange, onCopy, actions, labe
   return (
     // Only the border turns red: the label stays readable.
     <Field data-invalid={invalid} className="data-[invalid=true]:text-foreground">
-      <div className="-mb-1 flex h-6 items-center justify-between">
-        <FieldLabel htmlFor={id}>Text</FieldLabel>
-        {labelAction}
+      <div className="-mb-1 flex h-6 items-center">
+        <FieldLabel htmlFor={id}>{showCodes ? 'Text (ASCII)' : 'Text'}</FieldLabel>
       </div>
-      <InputGroup className="overflow-hidden desktop:min-h-[188px]">
+      <InputGroup className="overflow-hidden desktop:min-h-[154px]">
         <InputGroupTextarea
           id={id}
           className={cn(
-            'max-h-[calc(10lh+1rem)] min-h-28 font-mono break-all print:max-h-none [&::-webkit-scrollbar-track]:mt-4',
+            'max-h-[calc(10lh+1rem)] min-h-28 font-mono break-all placeholder:[-webkit-text-security:none] desktop:min-h-0 print:max-h-none [&::-webkit-scrollbar-track]:mt-4',
             !revealed && !showCodes && '[-webkit-text-security:disc]',
             showCodes && 'break-normal [word-spacing:calc(1rem-1ch)] print:invisible',
           )}
           value={showCodes ? shownCodes : value}
+          placeholder={onChange && !showCodes ? 'Enter your text' : undefined}
           aria-invalid={invalid}
           readOnly={!onChange || showCodes}
           autoComplete="off"

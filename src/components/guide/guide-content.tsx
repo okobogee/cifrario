@@ -38,6 +38,7 @@ export function GuideContent() {
       <GuideCard title="Keep it safe">
         <ul className="grid list-disc gap-2 pl-5">
           <li>Use each key once, and never make up its digits yourself.</li>
+          <li>The cipher shows how long your text is.</li>
           <li>After encrypting by hand, destroy your working notes.</li>
           <li>After pasting, copy something else to replace the clipboard. Clipboard history may still keep it.</li>
         </ul>

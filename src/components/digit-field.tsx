@@ -7,31 +7,21 @@ type Props = {
   digits: string;
   checksum: string;
   invalid: boolean;
-  className: string;
   onDigitsChange: (value: string) => void;
   onChecksumChange: (value: string) => void;
 };
 
-export function DigitField({
-  name,
-  title,
-  digits,
-  checksum,
-  invalid,
-  className,
-  onDigitsChange,
-  onChecksumChange,
-}: Props) {
+export function DigitField({ name, title, digits, checksum, invalid, onDigitsChange, onChecksumChange }: Props) {
   const digitCount = digits.replace(/\D/g, '').length;
 
   return (
     // Only the borders turn red: the typed digits stay readable.
     <Field data-invalid={invalid} className="data-[invalid=true]:text-foreground">
-      <InputGroup className={className}>
+      <InputGroup>
         {/* Replaces the addon's own click handler, which would focus the checksum input. */}
         <InputGroupAddon
           align="block-start"
-          className="px-3.75 pt-3.75 pb-6.5"
+          className="px-3.75 pt-3.75 pb-4"
           onClick={(event) => event.currentTarget.parentElement?.querySelector('textarea')?.focus()}
         >
           <FieldLabel htmlFor={name} className="flex-1 leading-5 text-foreground">
@@ -46,7 +36,7 @@ export function DigitField({
         <InputGroupTextarea
           id={name}
           // The word spacing makes a typed space as wide as the one between groups in the result cards.
-          className={`${digits ? 'row-stripes' : ''} max-h-[calc(10lh+0.875rem)] min-h-15.5 px-3.75 pt-0 pb-3.5 font-mono leading-7 [--stripes-end:--spacing(3.5)] [word-spacing:calc(1rem-1ch)] placeholder:[word-spacing:normal] md:leading-6`}
+          className={`${digits ? 'row-stripes' : ''} max-h-[10lh] min-h-14 px-3.75 py-0 font-mono leading-7 [word-spacing:calc(1rem-1ch)] placeholder:[word-spacing:normal] md:min-h-12 md:leading-6`}
           placeholder="Enter the digits"
           inputMode="numeric"
           autoComplete="off"
@@ -55,15 +45,16 @@ export function DigitField({
           aria-invalid={invalid}
           onChange={(event) => onDigitsChange(event.target.value)}
         />
-        <InputGroupAddon align="block-end" className="gap-3 border-t px-3.75 pb-4.75 [.border-t]:pt-5">
+        <InputGroupAddon align="block-end" className="gap-3 border-t px-3.75 pb-3.75 [.border-t]:pt-4">
           <FieldLabel htmlFor={`${name}Checksum`} className="leading-5">
-            Checksum
+            <span>
+              Checksum <span className="font-normal">(optional)</span>
+            </span>
           </FieldLabel>
           <InputGroupInput
             id={`${name}Checksum`}
-            aria-label={`${title} checksum`}
-            aria-describedby="checksumNote"
-            className="relative top-px h-6 w-[3ch] flex-none rounded-none border-b border-muted-foreground/50 px-0 font-mono font-normal text-foreground focus-visible:border-ring"
+            aria-label={`${title} checksum (optional)`}
+            className="relative top-px -my-0.5 h-6 w-[3ch] flex-none rounded-none border-b border-muted-foreground/50 px-0 font-mono font-normal text-foreground focus-visible:border-ring"
             inputMode="numeric"
             autoComplete="off"
             value={checksum}

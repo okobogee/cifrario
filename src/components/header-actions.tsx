@@ -13,7 +13,7 @@ export function HeaderActions() {
   const openGuide = () => setGuideOpen(true);
   const openDonate = () => setDonateOpen(true);
   return (
-    <div className="col-start-2 row-start-1 flex gap-1 justify-self-end desktop:col-start-3 desktop:row-span-2 desktop:row-start-1 print:hidden">
+    <div className="col-start-2 row-start-1 -my-2.5 flex gap-1 justify-self-end desktop:col-start-3 desktop:row-span-2 desktop:row-start-1 desktop:my-0 print:hidden">
       {isDesktop ? (
         <HeaderButtons onOpenGuide={openGuide} onOpenDonate={openDonate} />
       ) : (
