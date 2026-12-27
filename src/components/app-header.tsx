@@ -8,7 +8,7 @@ export function AppHeader() {
       <div className="col-start-1 row-span-2 row-start-1 flex items-center gap-3">
         <AppIcon />
         <div>
-          <h1 className="text-2xl leading-7 font-semibold tracking-tight">Cifrario Text</h1>
+          <h1 className="text-xl leading-6 font-semibold tracking-tight">Cifrario Text</h1>
           <p className="text-xs text-balance text-muted-foreground">Encrypt your text, even by hand.</p>
         </div>
       </div>

@@ -20,12 +20,12 @@ import { useScrollIntoView } from '@/hooks/use-scroll-into-view';
 import { submitOnShortcut } from '@/lib/submit-on-shortcut';
 
 const resultsHelp =
-  'Your text has been turned into numbers and split into a key and cipher. You need both to get your original text back, so store them separately.\n\nChecksums are optional and help you catch copying mistakes. To calculate one by hand, add up the 3‑digit groups of the key or cipher and keep the last three digits of the total.';
+  'Your text has been turned into digits and split into a key and cipher. You need both to get your original text back, so store them separately.\n\nChecksums are optional and help you catch copying mistakes. To calculate one by hand, add up the 3‑digit groups of the key or cipher and keep the last three digits of the total.';
 
 const introduction = (
   <>
-    Your text is turned into numbers and split into a key and cipher. You need both to get your original text back. See{' '}
-    <GuideLink />.
+    Your text will be turned into digits and split into a key and cipher. You will need both to get your original text
+    back. See <GuideLink />.
   </>
 );
 

@@ -26,7 +26,7 @@ import { useKeyGeneration } from '@/hooks/use-key-generation';
 const title = 'Generate key only';
 // The pseudo-element makes the tap area larger than the button, which has to fit the label row.
 const trigger = (
-  <Button variant="outline" size="xs" className="relative after:absolute after:-inset-x-1 after:-inset-y-2" />
+  <Button variant="outline" size="xs" className="relative h-7 after:absolute after:-inset-x-1 after:-inset-y-2" />
 );
 
 export function KeyOnlyDialog() {
