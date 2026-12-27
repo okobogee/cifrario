@@ -16,7 +16,7 @@ export function ResultCard({ title, digits, outdated, className }: Props) {
           <CopyButton value={groups.join(' ')} label={title.toLowerCase()} disabled={outdated} />
         </CardAction>
       </CardHeader>
-      <CardContent className="-mb-1 max-h-[10lh] min-h-12 overflow-y-auto row-stripes font-mono text-base leading-7 [word-spacing:calc(1rem-1ch)] md:text-sm md:leading-6 print:max-h-none">
+      <CardContent className="-mb-4 max-h-[calc(10lh+0.75rem)] min-h-15 overflow-y-auto row-stripes pb-3 font-mono text-base leading-7 [--stripes-end:--spacing(3)] [word-spacing:calc(1rem-1ch)] md:text-sm md:leading-6 print:max-h-none">
         {groups.join(' ')}
       </CardContent>
       <CardFooter className="justify-between border-t">

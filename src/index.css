@@ -15,12 +15,14 @@
     U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Shades every other row of digits, scrolling with them. */
+/* Shades every other row of digits, scrolling with them. --stripes-end keeps the bottom padding unshaded. */
 @utility row-stripes {
   @media screen {
-    --stripe: color-mix(in srgb, var(--foreground) 3.5%, transparent);
+    --stripe: color-mix(in srgb, var(--foreground) 6%, transparent);
     background-image: repeating-linear-gradient(to bottom, var(--stripe) 0 1lh, transparent 1lh 2lh);
     background-attachment: local;
+    background-repeat: no-repeat;
+    background-size: 100% calc(100% - var(--stripes-end, 0px));
   }
 }
 
