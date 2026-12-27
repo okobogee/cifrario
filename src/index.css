@@ -162,8 +162,8 @@
   }
 }
 
-/* Thin scrollbars with a thumb that stays at least 3:1 against every surface. */
-@media screen {
+/* Thin scrollbars with a thumb that stays at least 3:1 against every surface. Touch devices keep their own. */
+@media screen and (pointer: fine) {
   :root {
     --scrollbar-thumb: var(--muted-foreground);
   }
@@ -199,20 +199,6 @@
 
 @page {
   margin: 12mm;
-}
-
-@media screen and (pointer: fine) {
-  html,
-  body {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  #root {
-    height: 100%;
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-  }
 }
 
 @media print {
