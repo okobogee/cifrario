@@ -8,8 +8,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useCanDownload } from '@/hooks/use-can-download';
 import { useThemeSwitch } from '@/hooks/use-theme-switch';
-import { downloadLink, githubUrl, isOfflineCopy } from '@/lib/header-links';
+import { downloadLink, githubUrl } from '@/lib/header-links';
 
 const itemClass = 'py-2.5';
 
@@ -21,6 +22,7 @@ type Props = {
 
 export function HeaderMenu({ buttonRef, onOpenGuide, onOpenDonate }: Props) {
   const { label, Icon, toggleTheme } = useThemeSwitch();
+  const canDownload = useCanDownload();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -33,12 +35,8 @@ export function HeaderMenu({ buttonRef, onOpenGuide, onOpenDonate }: Props) {
         <DropdownMenuItem className={itemClass} onClick={onOpenGuide}>
           <CircleQuestionMark /> How it works
         </DropdownMenuItem>
-        {!isOfflineCopy && (
-          <DropdownMenuItem
-            className={itemClass}
-            disabled={!import.meta.env.PROD}
-            render={import.meta.env.PROD ? <a {...downloadLink} /> : undefined}
-          >
+        {canDownload && (
+          <DropdownMenuItem className={itemClass} render={<a {...downloadLink} />}>
             <Download /> Download for offline use
           </DropdownMenuItem>
         )}
