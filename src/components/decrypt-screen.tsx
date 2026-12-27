@@ -19,9 +19,9 @@ const decryptingHelp =
   'Enter the key and the cipher exactly as you saved them.\n\nChecksums help you catch copying mistakes.';
 
 export function DecryptScreen() {
-  const { inputs, changeInput, password, checkNote, error, decrypt, clear } = useDecryption();
+  const { inputs, changeInput, plaintext, checkNote, error, decrypt, clear } = useDecryption();
   const pageHidden = useIsPageHidden();
-  const resultRef = useScrollIntoView(password);
+  const resultRef = useScrollIntoView(plaintext);
   const errorRef = useScrollIntoView(error);
 
   return (
@@ -50,9 +50,9 @@ export function DecryptScreen() {
           </FieldError>
         </FormActions>
       </FieldGroup>
-      {password ? (
+      {plaintext ? (
         <div ref={resultRef} className="grid gap-2">
-          <PlaintextField value={password} />
+          <PlaintextField value={plaintext} />
           <FieldDescription role="status" className="text-xs">
             {checkNote}
           </FieldDescription>

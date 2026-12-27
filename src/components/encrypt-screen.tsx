@@ -35,7 +35,7 @@ const introduction = (
 
 export function EncryptScreen() {
   const encryption = useEncryption();
-  const { password, result, outdated, error, encrypt, clear } = encryption;
+  const { plaintext, result, outdated, error, encrypt, clear } = encryption;
   const generator = usePasswordGenerator(encryption.useGeneratedPassword);
   const { confirmIf, confirmation, open, setOpen } = useConfirmation();
   const [clearCount, setClearCount] = useState(0);
@@ -63,7 +63,7 @@ export function EncryptScreen() {
     });
 
   const requestClear = () =>
-    confirmIf(hasResult || !!password, {
+    confirmIf(hasResult || !!plaintext, {
       title: 'Clear everything?',
       description: hasResult ? 'Your text, key and cipher will be removed.' : 'Your text will be removed.',
       action: 'Clear',
@@ -78,9 +78,9 @@ export function EncryptScreen() {
       <FieldGroup className="gap-3" onKeyDown={submitOnShortcut(requestEncrypt)}>
         <PlaintextField
           key={clearCount}
-          value={password}
+          value={plaintext}
           invalid={!!error}
-          onChange={encryption.typePassword}
+          onChange={encryption.typePlaintext}
           onCopy={encryption.markCopied}
           actions={
             <>

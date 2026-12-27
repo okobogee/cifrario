@@ -1,27 +1,27 @@
 import { useState } from 'react';
 import { useUnloadWarning } from '@/hooks/use-unload-warning';
 import { encryptDigits } from '@/lib/pad/combine-digits';
-import { convertPasswordToDigits } from '@/lib/pad/convert-password-to-digits';
+import { convertPlaintextToDigits } from '@/lib/pad/convert-plaintext-to-digits';
 import { generateRandomDigits } from '@/lib/random/generate-random-digits';
 
 export function useEncryption() {
-  const [password, setPassword] = useState('');
+  const [plaintext, setPlaintext] = useState('');
   const [worthKeeping, setWorthKeeping] = useState(false);
-  const [result, setResult] = useState<{ password: string; cipher: string; key: string }>();
+  const [result, setResult] = useState<{ plaintext: string; cipher: string; key: string }>();
   const [error, setError] = useState('');
-  useUnloadWarning(!!password || !!result);
+  useUnloadWarning(!!plaintext || !!result);
 
-  function replacePassword(value: string, keep: boolean) {
-    setPassword(value);
+  function replacePlaintext(value: string, keep: boolean) {
+    setPlaintext(value);
     setWorthKeeping(keep);
     setError('');
   }
 
   function encrypt() {
     try {
-      const digits = convertPasswordToDigits(password);
+      const digits = convertPlaintextToDigits(plaintext);
       const key = generateRandomDigits(digits.length);
-      setResult({ password, cipher: encryptDigits(digits, key), key });
+      setResult({ plaintext, cipher: encryptDigits(digits, key), key });
       setError('');
     } catch (failure) {
       setError((failure as Error).message);
@@ -29,20 +29,20 @@ export function useEncryption() {
   }
 
   function clear() {
-    replacePassword('', false);
+    replacePlaintext('', false);
     setResult(undefined);
   }
 
   return {
-    password,
+    plaintext,
     result,
     error,
     encrypt,
     clear,
-    outdated: !!result && result.password !== password,
-    typedOrCopied: !!password && worthKeeping,
-    typePassword: (value: string) => replacePassword(value, true),
-    useGeneratedPassword: (value: string) => replacePassword(value, false),
+    outdated: !!result && result.plaintext !== plaintext,
+    typedOrCopied: !!plaintext && worthKeeping,
+    typePlaintext: (value: string) => replacePlaintext(value, true),
+    useGeneratedPassword: (value: string) => replacePlaintext(value, false),
     markCopied: () => setWorthKeeping(true),
   };
 }
