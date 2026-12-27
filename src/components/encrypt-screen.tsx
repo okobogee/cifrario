@@ -28,7 +28,7 @@ const introduction = (
     <span className="block desktop:mt-3">
       First time? See <GuideLink />.
       <br />
-      Encrypting by hand? <KeyOnlyDialog />.
+      Encrypting by hand? <KeyOnlyDialog guideLink={<GuideLink />} />.
     </span>
   </>
 );

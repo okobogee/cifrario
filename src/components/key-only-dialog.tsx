@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { GuideLink } from '@/components/guide/guide-link';
+import { useState, type ReactNode } from 'react';
 import { KeyForm } from '@/components/key-form';
 import { Button } from '@/components/ui/button';
 import {
@@ -28,14 +27,16 @@ const title = 'Generate key only';
 const triggerLabel = 'Generate a key only';
 const trigger = <button type="button" className={`cursor-pointer ${linkClass}`} />;
 
-export function KeyOnlyDialog() {
+// The guide link is passed in, as the guide itself opens this dialog.
+export function KeyOnlyDialog({ guideLink }: { guideLink?: ReactNode }) {
   const isDesktop = useIsDesktop();
   const generation = useKeyGeneration();
   const [open, setOpen] = useState(false);
 
   const description = (
     <>
-      For encrypting by hand, if you prefer not to enter your text in this app. See <GuideLink />.
+      For encrypting by hand, if you prefer not to enter your text in this app.
+      {guideLink && <> See {guideLink}.</>}
     </>
   );
 

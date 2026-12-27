@@ -5,10 +5,13 @@ import { EncryptExample } from '@/components/guide/encrypt-example';
 import { GuideCard } from '@/components/guide/guide-card';
 import { HandSection } from '@/components/guide/hand-section';
 import { WorkflowDiagram } from '@/components/guide/workflow-diagram';
+import { KeyOnlyDialog } from '@/components/key-only-dialog';
 
 const encryptSteps = [
   'Write each character as its 3-digit code from the ASCII table below.',
-  'Get one random digit (0–9) for each of those digits. This is your key. The “Generate a key only” link on the “Encrypt” tab can make them for you.',
+  <>
+    Get one random digit (0–9) for each of those digits. This is your key. <KeyOnlyDialog /> can make them for you.
+  </>,
   'Subtract the key, digit by digit, adding 10 when the result is below zero. This is your cipher.',
 ];
 
