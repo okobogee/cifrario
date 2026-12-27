@@ -36,7 +36,7 @@ export function DigitField({ name, title, digits, checksum, invalid, onDigitsCha
         <InputGroupTextarea
           id={name}
           // The word spacing makes a typed space as wide as the one between groups in the result cards.
-          className={`${digits ? 'row-stripes' : ''} max-h-[10lh] min-h-14 px-3.75 py-0 font-mono leading-7 [word-spacing:calc(1rem-1ch)] placeholder:[word-spacing:normal] md:min-h-12 md:leading-6`}
+          className={`${digits ? 'row-stripes' : ''} max-h-[10.5lh] min-h-14 px-3.75 py-0 font-mono leading-7 [word-spacing:calc(1rem-1ch)] placeholder:[word-spacing:normal] md:min-h-12 md:leading-6`}
           placeholder="Enter the digits"
           inputMode="numeric"
           autoComplete="off"

@@ -45,7 +45,13 @@ export function KeyForm({ generation }: { generation: ReturnType<typeof useKeyGe
       </form>
       {key ? (
         <div ref={resultRef} className={pageHidden ? 'invisible' : ''}>
-          <ResultCard title="Key" digits={key} outdated={false} className="bg-muted dark:bg-background/30" />
+          <ResultCard
+            title="Key"
+            digits={key}
+            outdated={false}
+            className="bg-muted dark:bg-background/30"
+            maxHeightClass="max-h-[5.5lh]"
+          />
         </div>
       ) : (
         <KeyPlaceholder />

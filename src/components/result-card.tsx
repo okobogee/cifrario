@@ -3,9 +3,9 @@ import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from
 import { calculateChecksum } from '@/lib/pad/calculate-checksum';
 import { splitIntoGroups } from '@/lib/pad/split-into-groups';
 
-type Props = { title: string; digits: string; outdated: boolean; className?: string };
+type Props = { title: string; digits: string; outdated: boolean; className?: string; maxHeightClass?: string };
 
-export function ResultCard({ title, digits, outdated, className = '' }: Props) {
+export function ResultCard({ title, digits, outdated, className = '', maxHeightClass = 'max-h-[10.5lh]' }: Props) {
   const checksum = calculateChecksum(digits);
   const groups = splitIntoGroups(digits);
   return (
@@ -19,7 +19,9 @@ export function ResultCard({ title, digits, outdated, className = '' }: Props) {
           <CopyButton value={groups.join(' ')} label={title.toLowerCase()} disabled={outdated} />
         </CardAction>
       </CardHeader>
-      <CardContent className="-mb-4 max-h-[10lh] min-h-12 overflow-y-auto row-stripes px-4 font-mono text-base leading-7 [word-spacing:calc(1rem-1ch)] md:text-sm md:leading-6 print:max-h-none">
+      <CardContent
+        className={`${maxHeightClass} -mb-4 min-h-12 overflow-y-auto row-stripes px-4 font-mono text-base leading-7 [word-spacing:calc(1rem-1ch)] md:text-sm md:leading-6 print:max-h-none`}
+      >
         {groups.join(' ')}
       </CardContent>
       <CardFooter className="justify-between border-t px-4 [.border-t]:pt-4">
