@@ -1,26 +1,22 @@
-import { useRef, type RefObject } from 'react';
+import { useRef } from 'react';
 import { GuideContent } from '@/components/guide/guide-content';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { useIsGuideOpen } from '@/hooks/use-is-guide-open';
+import { closeGuide } from '@/lib/guide-hash';
 import { linkClass } from '@/lib/link-class';
 
 const columnClass = 'mx-auto w-full max-w-[440px] desktop:max-w-[1024px] print:max-w-none';
 const gutterClass = '[scrollbar-gutter:stable_both-edges] print:overflow-visible print:[scrollbar-gutter:auto]';
 
-type Props = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  finalFocus: RefObject<HTMLButtonElement | null>;
-};
-
-export function GuideSheet({ open, onOpenChange, finalFocus }: Props) {
+export function GuideSheet() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const open = useIsGuideOpen();
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
+    <Sheet open={open} onOpenChange={closeGuide}>
       <SheetContent
         side="bottom"
         className="gap-0 bg-background data-[side=bottom]:h-dvh data-[side=bottom]:border-0 print:static print:h-auto print:shadow-none [&>button]:right-3"
         initialFocus={scrollRef}
-        finalFocus={finalFocus}
       >
         <div className="shrink-0 border-b print:border-b-0">
           <SheetHeader className={`${columnClass} px-5 py-4.5 desktop:px-8 print:px-0`}>

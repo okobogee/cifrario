@@ -1,6 +1,7 @@
 import { AppHeader } from '@/components/app-header';
 import { DecryptScreen } from '@/components/decrypt-screen';
 import { EncryptScreen } from '@/components/encrypt-screen';
+import { GuideSheet } from '@/components/guide/guide-sheet';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 
 const columnClass = 'mx-auto max-w-[440px] px-5 desktop:max-w-[1024px] desktop:px-8 print:max-w-none print:px-px';
@@ -31,6 +32,7 @@ export default function App() {
           </div>
         </TabsContent>
       </Tabs>
+      <GuideSheet />
     </main>
   );
 }
