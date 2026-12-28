@@ -50,7 +50,7 @@ export function KeyForm({ generation }: { generation: ReturnType<typeof useKeyGe
             digits={key}
             outdated={false}
             className="bg-muted dark:bg-background/30"
-            maxHeightClass="max-h-[5.5lh]"
+            heightClass="h-[5.5lh]"
           />
         </div>
       ) : (
