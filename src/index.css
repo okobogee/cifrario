@@ -156,6 +156,9 @@
   body {
     @apply relative bg-background text-foreground antialiased;
   }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
