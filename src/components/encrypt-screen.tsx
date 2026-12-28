@@ -107,7 +107,7 @@ export function EncryptScreen() {
       </FieldGroup>
       {result ? (
         <section ref={resultsRef} className="grid scroll-mt-5 gap-3">
-          <SectionHeading title="Key and cipher">
+          <SectionHeading title="Results">
             <InfoButton label="results" text={resultsHelp} />
             <p role="status" className="ml-auto text-xs text-muted-foreground">
               {outdated ? 'Text changed' : ''}
@@ -119,7 +119,7 @@ export function EncryptScreen() {
           </div>
         </section>
       ) : (
-        <EmptyPanel title="Key and cipher" text={introduction} />
+        <EmptyPanel title="Results" text={introduction} />
       )}
       <ConfirmDialog confirmation={confirmation} open={open} onOpenChange={setOpen} />
     </div>

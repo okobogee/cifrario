@@ -27,7 +27,7 @@ export function DecryptScreen() {
   return (
     <div className="grid items-start gap-8 desktop:grid-cols-2">
       <FieldGroup className="gap-3" onKeyDown={submitOnShortcut(decrypt)}>
-        <SectionHeading title="Key and cipher">
+        <SectionHeading title="Input">
           <InfoButton label="decrypting" text={decryptingHelp} />
         </SectionHeading>
         <div className={`grid gap-5 ${pageHidden ? 'invisible' : ''}`}>
