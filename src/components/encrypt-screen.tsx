@@ -27,8 +27,9 @@ const introduction = (
     <span className="hidden desktop:inline">Your key and cipher will appear here.</span>
     <span className="block desktop:mt-3">
       First time? See <GuideLink />.
-      <br />
-      Encrypting by hand? <KeyOnlyDialog guideLink={<GuideLink />} />.
+      <span className="mt-3 block desktop:mt-0">
+        Encrypting by hand? <KeyOnlyDialog guideLink={<GuideLink />} />.
+      </span>
     </span>
   </>
 );
